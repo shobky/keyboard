@@ -1,0 +1,165 @@
+{
+  "language": "en",
+  "note": "All text is original. Sentences are filtered per lesson by the keys unlocked so far; sentences that start with one capital and contain no other capitals can be lower-cased for the pre-Shift sections.",
+  "sentences": [
+    "the cat sat on the mat.",
+    "a dog ran down the road.",
+    "she has a red hat.",
+    "we like to read books.",
+    "the sun is hot today.",
+    "he can jump very high.",
+    "birds fly over the river.",
+    "my father works in a school.",
+    "the baby is asleep now.",
+    "rain falls on the green hills.",
+    "we walk to the park after lunch.",
+    "this old house has a blue door.",
+    "the teacher writes on the board.",
+    "fish swim in the cold water.",
+    "i hope the weather stays warm.",
+    "a small boat sailed across the lake.",
+    "the children play in the garden.",
+    "our team won the game last night.",
+    "she plays the piano every evening.",
+    "he reads a story before he sleeps.",
+    "the train leaves at nine, and the bus leaves at ten.",
+    "we bought bread, milk, and honey at the market.",
+    "first we learn, then we practice, and then we improve.",
+    "a quiet morning is a good time to think.",
+    "the moon was bright, and the stars were clear.",
+    "The sun rises in the east.",
+    "Maya reads a book every night.",
+    "Please close the window.",
+    "We visited Cairo in the spring.",
+    "Practice a little every day.",
+    "My brother plays football on Fridays.",
+    "Good typists look at the screen, not at their hands.",
+    "Accuracy comes first, and speed follows.",
+    "Keep your fingers on the home row.",
+    "Learning to type is like learning to ride a bicycle.",
+    "The library opens at eight in the morning.",
+    "Our teacher said, \"Take your time.\"",
+    "Where did you put my keys?",
+    "How was your trip to the mountains?",
+    "What time does the lesson start?",
+    "Is it going to rain tomorrow?",
+    "Can you help me find this book?",
+    "Wow, that was a great goal!",
+    "Be careful, the floor is wet!",
+    "Note: the test starts at 9:30.",
+    "Remember: slow is smooth, and smooth is fast.",
+    "You need three things: patience, practice, and rest.",
+    "A journey of a thousand miles begins with a single step.",
+    "Actions speak louder than words.",
+    "Practice makes progress, not perfection.",
+    "Every expert was once a beginner.",
+    "Better late than never.",
+    "There are 24 hours in a day and 7 days in a week.",
+    "I bought 3 books and 12 pencils for 45 dollars.",
+    "The match ended 3 to 2 after 90 minutes.",
+    "She was born in 2008 and moved to Dubai in 2019.",
+    "Room 204 is on the second floor.",
+    "Flight 318 leaves at 6:45 in the morning.",
+    "The total is $25, and the tax is 10%.",
+    "Email me at lesson@example.com before 5 pm.",
+    "Tom & Sara went to the shop (it was closed)."
+  ],
+  "patterns": {
+    "note": "Frequent English letter combinations used by the 'patterns' sections.",
+    "list": ["th", "he", "in", "er", "an", "re", "on", "at", "en", "nd", "ti", "es", "or", "te", "of", "ed", "is", "it", "al", "ar", "st", "to", "nt", "ng", "se", "ha", "as", "ou", "io", "le", "the", "and", "ing", "ion", "ent", "for", "tio", "ere", "her", "ate"]
+  },
+  "tricky": [
+    {
+      "id": "their-there",
+      "title": { "en": "their / there / they're", "ar": "their / there / they're" },
+      "words": ["their", "there", "they're", "their", "there", "they're"],
+      "sentences": ["They're putting their books over there.", "There is their house, and they're home."]
+    },
+    {
+      "id": "to-too-two",
+      "title": { "en": "to / too / two", "ar": "to / too / two" },
+      "words": ["to", "too", "two", "to", "too", "two"],
+      "sentences": ["I want to go too, but it is too late for the two of us."]
+    },
+    {
+      "id": "your-youre",
+      "title": { "en": "your / you're", "ar": "your / you're" },
+      "words": ["your", "you're", "your", "you're"],
+      "sentences": ["You're going to love your new desk.", "If you're ready, bring your bag."]
+    },
+    {
+      "id": "its-its",
+      "title": { "en": "its / it's", "ar": "its / it's" },
+      "words": ["its", "it's", "its", "it's"],
+      "sentences": ["It's clear that the cat licked its paw.", "The tree lost its leaves, and it's cold now."]
+    },
+    {
+      "id": "then-than",
+      "title": { "en": "then / than", "ar": "then / than" },
+      "words": ["then", "than", "then", "than"],
+      "sentences": ["First we ate, then we walked.", "This book is better than that one."]
+    },
+    {
+      "id": "affect-effect",
+      "title": { "en": "affect / effect", "ar": "affect / effect" },
+      "words": ["affect", "effect", "affect", "effect"],
+      "sentences": ["Sleep can affect your mood.", "Practice has a great effect on speed."]
+    },
+    {
+      "id": "weather-whether",
+      "title": { "en": "weather / whether", "ar": "weather / whether" },
+      "words": ["weather", "whether", "weather", "whether"],
+      "sentences": ["I do not know whether the weather will change."]
+    },
+    {
+      "id": "lose-loose",
+      "title": { "en": "lose / loose", "ar": "lose / loose" },
+      "words": ["lose", "loose", "lose", "loose"],
+      "sentences": ["Do not lose the loose button."]
+    },
+    {
+      "id": "accept-except",
+      "title": { "en": "accept / except", "ar": "accept / except" },
+      "words": ["accept", "except", "accept", "except"],
+      "sentences": ["I accept every gift except the last one."]
+    },
+    {
+      "id": "whos-whose",
+      "title": { "en": "who's / whose", "ar": "who's / whose" },
+      "words": ["who's", "whose", "who's", "whose"],
+      "sentences": ["Who's at the door, and whose coat is this?"]
+    }
+  ],
+  "passages": [
+    {
+      "id": "bees",
+      "title": { "en": "Bees", "ar": "النحل" },
+      "text": "Bees live in organized hives, and every bee has a job. A worker bee collects nectar from flowers and turns it into honey. While it travels from flower to flower, it also carries pollen, which helps plants make fruit and seeds."
+    },
+    {
+      "id": "water-cycle",
+      "title": { "en": "The water cycle", "ar": "دورة الماء" },
+      "text": "The sun warms the water in the oceans, and some of it rises into the air as vapor. High in the sky the vapor cools and forms clouds. Later it falls as rain or snow, runs into rivers, and flows back to the sea. Then the cycle begins again."
+    },
+    {
+      "id": "library",
+      "title": { "en": "The library", "ar": "المكتبة" },
+      "text": "A library is a quiet place full of books on every subject. You can read there or borrow a book to take home. The more you read, the more you know, and the richer your imagination becomes."
+    },
+    {
+      "id": "sun",
+      "title": { "en": "The Sun", "ar": "الشمس" },
+      "text": "The Sun is a star at the center of our solar system. It gives us light and warmth, and the Earth travels around it in a steady orbit. Without the Sun there would be no life on our planet."
+    },
+    {
+      "id": "practice",
+      "title": { "en": "Practice makes progress", "ar": "التدريب سر الإتقان" },
+      "text": "Nobody learns to type in a single day, but ten minutes of practice every day makes a big difference. Focus on accuracy first, and speed will follow on its own. Once you trust your fingers, you will be able to type without looking down at the keyboard."
+    },
+    {
+      "id": "desert",
+      "title": { "en": "The desert", "ar": "الصحراء" },
+      "text": "Deserts cover large parts of the Earth. Days are hot and nights can be cold. Animals such as camels can go for a long time without water, and people have learned over thousands of years how to find water and cross the sand."
+    }
+  ]
+}
