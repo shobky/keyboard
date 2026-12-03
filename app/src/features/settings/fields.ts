@@ -76,4 +76,21 @@ export const FIELD_GROUPS: readonly FieldGroup[] = [
       },
     ],
   },
+  {
+    id: 'sound',
+    title: 'Sound',
+    fields: [
+      {
+        kind: 'choice',
+        key: 'sound',
+        label: 'Typing sounds',
+        options: [
+          { value: 'off', label: 'Off' },
+          { value: 'soft', label: 'Soft' },
+          { value: 'normal', label: 'Normal' },
+          { value: 'loud', label: 'Loud' },
+        ],
+      },
+    ],
+  },
 ];

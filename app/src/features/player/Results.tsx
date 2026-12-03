@@ -1,4 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { playTones } from '../../audio/player';
+import { completeTones } from '../../audio/recipes';
 import { computeStars, type Stats, type Targets } from '../../engine';
 import { resultKeyAction } from '../../input/lessonKeys';
 
@@ -7,6 +9,7 @@ type Props = {
   readonly targets: Targets | null;
   readonly errors: Readonly<Record<string, number>>;
   readonly lang: string;
+  readonly volume: number;
   readonly onNext: () => void;
   readonly onRetry: () => void;
   readonly onMap: () => void;
@@ -45,9 +48,20 @@ const useResultKeys = ({ onNext, onRetry, onMap }: Pick<Props, 'onNext' | 'onRet
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [onNext, onRetry, onMap]);
 
-export const Results = ({ stats, targets, errors, lang, onNext, onRetry, onMap }: Props) => {
+const useChime = (stars: number, passed: boolean, volume: number) => {
+  // StrictMode mounts effects twice in development; the ref keeps it to one chime.
+  const played = useRef(false);
+  useEffect(() => {
+    if (played.current) return;
+    played.current = true;
+    playTones(completeTones(stars, passed), volume);
+  }, [stars, passed, volume]);
+};
+
+export const Results = ({ stats, targets, errors, lang, volume, onNext, onRetry, onMap }: Props) => {
   useResultKeys({ onNext, onRetry, onMap });
   const grade = targets ? computeStars(stats, targets) : null;
+  useChime(grade?.stars ?? 1, grade?.passed ?? true, volume);
   const missed = Object.entries(errors).sort((a, b) => b[1] - a[1]);
   return (
     <section className="fade-in flex flex-col items-center gap-6 text-center">

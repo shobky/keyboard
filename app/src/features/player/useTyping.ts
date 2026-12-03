@@ -1,4 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { keySoundFor } from '../../audio/events';
+import { unlockAudio, playTones } from '../../audio/player';
+import { clickTones, errorTones, VOLUME } from '../../audio/recipes';
 import { createState, cursorOf, isFinished, reduce, type EngineState } from '../../engine';
 import { looksLikeWrongLayout, toInput } from '../../input/adapter';
 import { lessonKeyAction } from '../../input/lessonKeys';
@@ -32,7 +35,7 @@ export const useTyping = (
   // The ref is the source of truth for the handler, so fast typing never reads a stale render.
   const ref = useRef(state);
   const held = useHeldShift();
-  const { layoutMode, blockOnError, backspace, strictShift } = settings;
+  const { layoutMode, blockOnError, backspace, strictShift, sound } = settings;
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -64,10 +67,13 @@ export const useTyping = (
       const next = reduce(current, input, { blockOnError, backspace });
       ref.current = next;
       setState(next);
+      unlockAudio();
+      const keySound = keySoundFor(current, next);
+      if (keySound) playTones(keySound === 'click' ? clickTones(Math.random) : errorTones(), VOLUME[sound]);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [layoutMode, layout, blockOnError, backspace, strictShift, onRestart, unlocked, held]);
+  }, [layoutMode, layout, blockOnError, backspace, strictShift, sound, onRestart, unlocked, held]);
 
   return { state, wrongLayout, shiftHint };
 };

@@ -41,4 +41,10 @@ describe('sanitizeSettings', () => {
     expect(sanitizeSettings({ theme: 'neon', textSize: 'xl' })).toEqual({ ...DEFAULTS, textSize: 'xl' });
     expect(sanitizeSettings({ theme: 'light' }).theme).toBe('light');
   });
+
+  it('keeps a valid sound level and defaults to soft', () => {
+    expect(DEFAULTS.sound).toBe('soft');
+    expect(sanitizeSettings({ sound: 'off' }).sound).toBe('off');
+    expect(sanitizeSettings({ sound: 'max' }).sound).toBe('soft');
+  });
 });

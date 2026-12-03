@@ -1,3 +1,4 @@
+import { VOLUME } from '../../audio/recipes';
 import { computeStars, cursorOf, isFinished, stats } from '../../engine';
 import type { Course, Layout, Lesson } from '../../content/types';
 import { useSettings } from '../../settings/store';
@@ -55,6 +56,7 @@ export const Player = ({ course, layout, lesson, text, onNext, onRetry, onMap }:
           targets={lesson.scored ? lesson.targets : null}
           errors={state.errors}
           lang={course.language}
+          volume={VOLUME[settings.sound]}
           onNext={onNext}
           onRetry={onRetry}
           onMap={onMap}
