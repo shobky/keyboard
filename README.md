@@ -1,0 +1,40 @@
+# keyboard
+
+A desktop-first **PWA to learn and practise touch typing, Arabic first, then English**: the guided, lesson-by-lesson course of TypingClub with the minimal, fast, themeable feel of MonkeyType. No videos, only hands-on practice.
+
+> **Status: phase 0, research · plan · content.** The app itself starts in milestone M1. This repository currently contains the research, the product and architecture plan, and the complete lesson content for both languages.
+
+## What's here
+
+| Path | What |
+|---|---|
+| [`docs/research.md`](docs/research.md) | How TypingClub and MonkeyType are built, Arabic-specific findings, pedagogy |
+| [`docs/product-spec.md`](docs/product-spec.md) | Features, lesson types, grading/stars, sounds, UX |
+| [`docs/architecture.md`](docs/architecture.md) | Tech stack, typing engine, data model, content pipeline, deployment |
+| [`docs/roadmap.md`](docs/roadmap.md) | Milestones M1–M6 and open questions |
+| [`CLAUDE.md`](CLAUDE.md) | Conventions for contributors and agents |
+| `content/layouts/` | Arabic PC-101 and English QWERTY, with finger assignments |
+| `content/words/`, `content/texts/` | Original word lists, sentences, patterns, tricky words, passages |
+| `content/courses/` | **Generated** courses: `ar.json` (231 lessons), `en.json` (249) |
+| `scripts/` | Pure, tested content pipeline: outlines → courses, plus a validator |
+
+## The course in one minute
+
+TypingClub's proven structure: **home row → top row → bottom row → words → shift → sentences → numbers → symbols → patterns → tricky words → passages → dynamic practice.** Each new key pair gets a score-free introduction, then practice, mixed practice, real words and a review; one-hand *anchor* and *travel* lessons break hunt-and-peck habits. Lessons are graded with **min accuracy / min WPM / goal WPM** and awarded 1–5 stars; pass to unlock the next one.
+
+Arabic specifics: key order follows TypingClub's finger progression but teaches `ل ا` second so real words unlock early; Shift (hamza forms and punctuation) comes right after the first words; `لا` is a ligature key; and an emulated layout lets you learn Arabic on a US keyboard.
+
+## Content pipeline
+
+Requires Node ≥ 20 (no dependencies).
+
+```bash
+npm run content          # build courses, validate them, run the tests
+npm run content:build    # content/courses/*.json from scripts/outlines/*.mjs
+npm run content:validate # every lesson only uses keys unlocked so far, etc.
+npm run content:test     # unit tests for the pure modules
+```
+
+## Roadmap
+
+M1 scaffold + typing engine + RTL spike → M2 course player → M3 sounds/animations/streaks → M4 practice + adaptive → M5 PWA + English → M6 Postgres sync + deploy. Details in [`docs/roadmap.md`](docs/roadmap.md).
