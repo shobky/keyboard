@@ -3,6 +3,7 @@ import { playTones } from '../../audio/player';
 import { completeTones } from '../../audio/recipes';
 import { computeStars, type Stats, type Targets } from '../../engine';
 import { resultKeyAction } from '../../input/lessonKeys';
+import { ConfettiBurst } from './ConfettiBurst';
 
 type Props = {
   readonly stats: Stats;
@@ -19,7 +20,12 @@ const Stars = ({ n }: { n: number }) => (
   <div className="text-4xl tracking-widest">
     <span className="sr-only">{`${n} of 5 stars`}</span>
     {[1, 2, 3, 4, 5].map((i) => (
-      <span key={i} aria-hidden="true" className={i <= n ? 'text-main' : 'text-sub-alt'}>
+      <span
+        key={i}
+        aria-hidden="true"
+        className={i <= n ? 'star-pop text-main' : 'text-sub-alt'}
+        style={i <= n ? { animationDelay: `${(i - 1) * 90}ms` } : undefined}
+      >
         ★
       </span>
     ))}
@@ -64,7 +70,8 @@ export const Results = ({ stats, targets, errors, lang, volume, onNext, onRetry,
   useChime(grade?.stars ?? 1, grade?.passed ?? true, volume);
   const missed = Object.entries(errors).sort((a, b) => b[1] - a[1]);
   return (
-    <section className="fade-in flex flex-col items-center gap-6 text-center">
+    <section className="fade-in relative flex flex-col items-center gap-6 text-center">
+      {grade?.stars === 5 && <ConfettiBurst rng={Math.random} />}
       {grade ? <Stars n={grade.stars} /> : <div className="text-4xl text-main">✓ done</div>}
       {grade && !grade.passed && <p className="text-error">Not passed yet. Try again (Tab).</p>}
       {grade?.platinum && <p className="text-main">Platinum: perfect accuracy!</p>}

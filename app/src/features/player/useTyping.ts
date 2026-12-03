@@ -8,6 +8,7 @@ import { lessonKeyAction } from '../../input/lessonKeys';
 import { applyShiftRule } from '../../input/shiftRule';
 import type { Layout, Lesson } from '../../content/types';
 import type { Settings } from '../../settings/store';
+import { useFocus } from '../../ui/focus';
 import { keyForText, type ShiftSide } from './keyGuide';
 import { useHeldShift } from './useHeldShift';
 
@@ -67,6 +68,7 @@ export const useTyping = (
       const next = reduce(current, input, { blockOnError, backspace });
       ref.current = next;
       setState(next);
+      useFocus.getState().setTyping(!isFinished(next));
       unlockAudio();
       const keySound = keySoundFor(current, next);
       if (keySound) playTones(keySound === 'click' ? clickTones(Math.random) : errorTones(), VOLUME[sound]);
@@ -74,6 +76,9 @@ export const useTyping = (
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [layoutMode, layout, blockOnError, backspace, strictShift, sound, onRestart, unlocked, held]);
+
+  // Leaving the lesson (or restarting it) brings the chrome back.
+  useEffect(() => () => useFocus.getState().setTyping(false), []);
 
   return { state, wrongLayout, shiftHint };
 };
