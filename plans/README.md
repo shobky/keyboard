@@ -18,7 +18,7 @@ Baseline at planning time: `npm run typecheck` exits 0; the app has 33 unit test
 | 006 | [Typing-rule enforcement (repeat, Tab/Enter, R, opposite-hand Shift)](006-typing-rule-enforcement.md) | P2 | M | 001, 005 | DONE (free mode: a wrong-Shift letter renders `corrected`, not `wrong`, since the right letter is entered; hint uses `<output>`) |
 | 007 | [Themes (light, high contrast) and text size](007-themes-and-text-size.md) | P2 | M | 005 | DONE |
 | 008 | [Generated Web Audio sound kit](008-generated-sound-kit.md) | P2 | M | 005 | DONE (not checked by ear: no audio output in the test browser) |
-| 009 | [Smooth RTL-aware caret and key shake](009-smooth-caret-and-key-feedback.md) | P2 | M | 001, 002 | TODO |
+| 009 | [Smooth RTL-aware caret and key shake](009-smooth-caret-and-key-feedback.md) | P2 | M | 001, 002 | DONE (component is `TypingCaret.tsx`: `Caret.tsx` clashes with `caret.ts` on case-insensitive Windows paths; Arabic joining measured unchanged) |
 | 010 | [Star animation, confetti and focus mode](010-results-celebration-and-focus-mode.md) | P3 | M | (007, 008 nice-to-have) | TODO |
 | 011 | [Localize the UI (EN/AR, RTL chrome)](011-localize-ui-en-ar.md) | P2 | L | 005; run last | TODO |
 

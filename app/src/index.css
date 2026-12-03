@@ -48,13 +48,9 @@ body,
 }
 .ch-current {
   color: var(--color-sub);
-  text-decoration: underline 3px var(--color-main);
-  text-underline-offset: 0.35em;
 }
 .ch-current-error {
   color: var(--color-error);
-  text-decoration: underline 3px var(--color-error);
-  text-underline-offset: 0.35em;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -69,5 +65,44 @@ body,
   }
   to {
     opacity: 1;
+  }
+}
+
+/* The caret is its own element: letter spans must not move (see above). */
+.caret {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--color-main);
+  pointer-events: none;
+}
+.caret-error {
+  background: var(--color-error);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .caret-glide {
+    transition: transform 90ms ease-out;
+  }
+  .caret-idle {
+    animation: caret-blink 1s step-end infinite;
+  }
+  .shake {
+    animation: shake 150ms ease-in-out;
+  }
+}
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes shake {
+  25% {
+    transform: translateX(-3px);
+  }
+  75% {
+    transform: translateX(3px);
   }
 }

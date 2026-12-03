@@ -67,6 +67,7 @@ export const Player = ({ course, layout, lesson, text, onNext, onRetry, onMap }:
             layout={layout}
             target={keyForText(layout, state.expected.slice(cursor, cursor + 3), lesson)}
             hold={lesson.hold}
+            missTick={state.keystrokes.filter((k) => !k.ok).length}
           />
         )
       )}

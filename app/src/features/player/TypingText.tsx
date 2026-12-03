@@ -1,6 +1,9 @@
-import { charStatus, type EngineState } from '../../engine';
+import { useRef } from 'react';
+import { charStatus, cursorOf, isFinished, type EngineState } from '../../engine';
 import type { TextSize } from '../../settings/schema';
+import { TypingCaret } from './TypingCaret';
 import { textSizeRem } from './textSize';
+import { useCaret } from './useCaret';
 
 type Props = { readonly state: EngineState; readonly rtl: boolean; readonly lang: string; readonly size: TextSize };
 
@@ -25,30 +28,37 @@ const classFor = (state: EngineState, i: number, ch: string): string => {
  * Per-letter spans that change colour only, so Arabic contextual shaping survives.
  * Each word sits in a <bdi> so digits and Latin punctuation keep their direction inside RTL text.
  */
-export const TypingText = ({ state, rtl, lang, size }: Props) => (
-  <div
-    dir={rtl ? 'rtl' : 'ltr'}
-    lang={lang}
-    className="select-none leading-[1.9]"
-    style={{ fontSize: `${textSizeRem(size, rtl)}rem` }}
-    // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- no native element groups non-form text; group makes the label count
-    role="group"
-    aria-label="Lesson text"
-  >
-    {tokenize(state.expected).map((token) =>
-      token.chars[0] === ' ' ? (
-        <span key={token.start} className={classFor(state, token.start, ' ')}>
-          {' '}
-        </span>
-      ) : (
-        <bdi key={token.start} className="whitespace-nowrap">
-          {token.chars.map((ch, j) => (
-            <span key={j} className={classFor(state, token.start + j, ch)}>
-              {ch}
-            </span>
-          ))}
-        </bdi>
-      ),
-    )}
-  </div>
-);
+export const TypingText = ({ state, rtl, lang, size }: Props) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const cursor = cursorOf(state);
+  const caret = useCaret(containerRef, cursor, isFinished(state), rtl);
+  return (
+    <div
+      ref={containerRef}
+      dir={rtl ? 'rtl' : 'ltr'}
+      lang={lang}
+      className="relative select-none leading-[1.9]"
+      style={{ fontSize: `${textSizeRem(size, rtl)}rem` }}
+      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- no native element groups non-form text; group makes the label count
+      role="group"
+      aria-label="Lesson text"
+    >
+      <TypingCaret caret={caret} error={charStatus(state, cursor) === 'current-error'} />
+      {tokenize(state.expected).map((token) =>
+        token.chars[0] === ' ' ? (
+          <span key={token.start} data-i={token.start} className={classFor(state, token.start, ' ')}>
+            {' '}
+          </span>
+        ) : (
+          <bdi key={token.start} className="whitespace-nowrap">
+            {token.chars.map((ch, j) => (
+              <span key={j} data-i={token.start + j} className={classFor(state, token.start + j, ch)}>
+                {ch}
+              </span>
+            ))}
+          </bdi>
+        ),
+      )}
+    </div>
+  );
+};
