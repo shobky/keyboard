@@ -7,7 +7,8 @@ export type { Settings } from './schema';
 type SettingsStore = Settings & { readonly set: (patch: Partial<Settings>) => void };
 
 // localStorage until M2 moves settings into IndexedDB (Dexie).
-// No `version`: stored data is at version 0, and sanitizeSettings absorbs schema changes without a migration.
+// Do not add a persist schema number: stored data predates one, and sanitizeSettings absorbs schema changes
+// without a migration.
 export const useSettings = create<SettingsStore>()(
   persist((set) => ({ ...DEFAULTS, set: (patch) => set(patch) }), {
     name: 'keyboard.settings',

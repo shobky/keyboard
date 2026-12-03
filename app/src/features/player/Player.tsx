@@ -46,11 +46,9 @@ export const Player = ({ course, layout, lesson, text, onNext, onRetry, onMap }:
       </div>
       {wrongLayout && <WrongLayoutBanner onEmulate={() => settings.set({ layoutMode: 'emulated' })} />}
       <TypingText state={state} rtl={course.rtl} lang={course.language} />
-      {shiftHint && (
-        <output className="block text-sm text-error">
-          Use the {shiftHint === 'ShiftLeft' ? 'left' : 'right'} Shift key.
-        </output>
-      )}
+      <output className="block min-h-5 text-sm text-error">
+        {shiftHint && `Use the ${shiftHint === 'ShiftLeft' ? 'left' : 'right'} Shift key.`}
+      </output>
       {done ? (
         <Results
           stats={live}
