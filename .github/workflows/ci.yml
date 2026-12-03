@@ -20,6 +20,10 @@ jobs:
         run: git diff --exit-code content/courses
       - name: Install app
         run: npm --prefix app ci
+      - name: Lint
+        run: npm run lint
+      - name: Format
+        run: npm run format:check
       - name: Typecheck
         run: npm run typecheck
       - name: Unit tests

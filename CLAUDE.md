@@ -11,6 +11,7 @@ Working conventions for this repository. Read [`docs/product-spec.md`](docs/prod
 - **Immutable data.** Return new objects; never mutate inputs.
 - **Tests with the code.** Every pure module has a `*.test.mjs` / `*.test.ts` next to it.
 - No dead code, no speculative abstractions, and comments only for *why*.
+- **Checked, not just written:** `npm run lint` (oxlint: max 200 lines per file, no `any`, no non-null `!`, hooks rules) and `npm run format:check` (Prettier) run in CI.
 
 ## Content rules (important)
 
