@@ -1,10 +1,12 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { isCourseId, type CourseId } from '../../content/catalog';
 import { findLesson, nextLesson, sectionOf } from '../../content/lessons';
 import { useCourse } from '../../content/useCourse';
 import { dirOf } from '../../i18n/format';
 import { useT } from '../../i18n/useT';
+import { lessonRecord } from '../../progress/model';
+import { useProgress } from '../../progress/store';
 import { BilingualTitle } from '../../ui/BilingualTitle';
 import { LessonIntro } from './LessonIntro';
 import { Player } from './Player';
@@ -21,6 +23,8 @@ const LessonFor = ({ courseId, lessonId }: { courseId: CourseId; lessonId: strin
   const navigate = useNavigate();
   const { t, locale } = useT();
   const [attempt, setAttempt] = useState(0);
+  const best = useProgress((s) => lessonRecord(s.progress, courseId, lessonId));
+  useEffect(() => useProgress.getState().open(courseId, lessonId), [courseId, lessonId]);
   const mapUrl = `/learn/${courseId}`;
   const onRetry = useCallback(() => setAttempt((a) => a + 1), []);
   const onMap = useCallback(() => navigate(mapUrl), [navigate, mapUrl]);
@@ -38,11 +42,16 @@ const LessonFor = ({ courseId, lessonId }: { courseId: CourseId; lessonId: strin
   return (
     <section className="fade-in">
       <title>{`${lesson.n}. ${lesson.title[locale]} · ${t('brand')}`}</title>
-      <div className="mb-6 flex items-baseline justify-between gap-4 text-sm text-sub">
+      <div className="mb-3 flex items-baseline justify-between gap-4 text-sm text-sub">
         <Link to={mapUrl} className="hover:text-text focus-visible:outline-2 focus-visible:outline-main">
           {dirOf(locale) === 'rtl' ? '→' : '←'} <bdi lang={locale}>{section?.title[locale]}</bdi>
         </Link>
-        <span>{t('lesson.meta', { n: lesson.n, type: t(`type.${lesson.type}`) })}</span>
+        <span>
+          {t('lesson.meta', { n: lesson.n, type: t(`type.${lesson.type}`) })}
+          {best &&
+            lesson.scored &&
+            ` · ${t('lesson.best', { stars: '★'.repeat(best.stars) || '—', wpm: best.bestWpm })}`}
+        </span>
       </div>
       <h1 className="mb-2 text-2xl text-text">
         <BilingualTitle title={lesson.title} locale={locale} />

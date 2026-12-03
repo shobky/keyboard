@@ -35,6 +35,14 @@ export const SettingsBar = () => {
       >
         {t('nav.keyboard')}
       </button>
+      <button
+        type="button"
+        className={pill(settings.showHands)}
+        aria-pressed={settings.showHands}
+        onClick={blurAfter(() => settings.set({ showHands: !settings.showHands }))}
+      >
+        {t('nav.hands')}
+      </button>
       <Link to="/settings" className={`rounded px-2 py-1 text-sub hover:text-text ${FOCUS}`}>
         {t('nav.settings')}
       </Link>

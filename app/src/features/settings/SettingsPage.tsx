@@ -2,6 +2,7 @@ import { useT } from '../../i18n/useT';
 import type { MessageKey } from '../../i18n/translate';
 import { useSettings, type Settings } from '../../settings/store';
 import { FIELD_GROUPS, type Field } from './fields';
+import { ProgressSettings } from './ProgressSettings';
 
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-main';
 
@@ -73,6 +74,7 @@ export const SettingsPage = () => {
           </div>
         </section>
       ))}
+      <ProgressSettings />
     </section>
   );
 };

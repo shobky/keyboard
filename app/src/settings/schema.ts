@@ -11,6 +11,7 @@ export type Settings = {
   readonly blockOnError: boolean;
   readonly backspace: boolean;
   readonly showKeyboard: boolean;
+  readonly showHands: boolean;
   readonly liveStats: boolean;
   readonly strictShift: boolean;
   readonly theme: ThemeId;
@@ -24,6 +25,7 @@ export const DEFAULTS: Settings = {
   blockOnError: true,
   backspace: true,
   showKeyboard: true,
+  showHands: true,
   liveStats: true,
   strictShift: false,
   theme: 'serika-dark',

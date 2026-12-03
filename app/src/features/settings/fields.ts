@@ -47,6 +47,7 @@ export const FIELD_GROUPS: readonly FieldGroup[] = [
     title: 'settings.group.display',
     fields: [
       { kind: 'toggle', key: 'showKeyboard', label: 'settings.showKeyboard' },
+      { kind: 'toggle', key: 'showHands', label: 'settings.showHands', hint: 'settings.showHands.hint' },
       { kind: 'toggle', key: 'liveStats', label: 'settings.liveStats' },
       {
         kind: 'choice',

@@ -20,7 +20,7 @@ Goal: the simplest stack that gives a fast, offline-capable, easily deployable t
 
 **Why not Next.js?** A typing app is client-side by nature, SSR buys little, and offline PWA is simpler with a plain SPA. **Why not Solid/Svelte?** Both are good; React is chosen for contributor familiarity and component libraries.
 
-**No database in v1.** All progress lives in IndexedDB. Postgres arrives only with accounts (M6), and the IndexedDB schema doubles as the sync schema.
+**No database in v1.** All progress lives in the browser: today a versioned `localStorage` record (`app/src/progress/`, same shape as the `progress` table below, validated on load), moving to IndexedDB when attempts and key stats arrive. Postgres arrives only with accounts (M6), and the IndexedDB schema doubles as the sync schema.
 
 ## Repository layout (target)
 
