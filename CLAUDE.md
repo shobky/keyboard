@@ -24,6 +24,7 @@ Working conventions for this repository. Read [`docs/product-spec.md`](docs/prod
 
 - Commit the regenerated courses together with the change that caused them.
 - Arabic text: no tashkeel unless a lesson is explicitly about harakat; `لا` is a ligature key (`KeyB`) and is forbidden in text until it is taught (the validator enforces this).
+- **UI strings live in `app/src/i18n/messages.en.ts` and `messages.ar.ts`**, never inline in components. Every new string goes into both; `messages.test.ts` enforces key and placeholder parity. Arabic UI strings need a native-speaker review before release.
 - Validation is the gate: if `npm run content` fails, the content is wrong. Fix the content, not the validator, unless the rule itself is wrong.
 
 ## Layout and key identifiers

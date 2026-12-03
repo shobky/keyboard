@@ -1,4 +1,5 @@
 import type { SoundLevel } from '../audio/recipes';
+import type { Locale } from '../i18n/format';
 import type { LayoutMode } from '../input/adapter';
 import { THEME_IDS, type ThemeId } from '../theme/themes';
 
@@ -15,6 +16,7 @@ export type Settings = {
   readonly theme: ThemeId;
   readonly textSize: TextSize;
   readonly sound: SoundLevel;
+  readonly uiLanguage: Locale;
 };
 
 export const DEFAULTS: Settings = {
@@ -27,6 +29,7 @@ export const DEFAULTS: Settings = {
   theme: 'serika-dark',
   textSize: 'm',
   sound: 'soft',
+  uiLanguage: 'en',
 };
 
 /** Allowed values for every non-boolean setting. Booleans are checked by type. */
@@ -35,6 +38,7 @@ export const CHOICES = {
   theme: THEME_IDS,
   textSize: TEXT_SIZES,
   sound: ['off', 'soft', 'normal', 'loud'],
+  uiLanguage: ['en', 'ar'],
 } as const satisfies Partial<Record<keyof Settings, readonly string[]>>;
 
 export type ChoiceKey = keyof typeof CHOICES;

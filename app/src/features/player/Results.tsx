@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { playTones } from '../../audio/player';
 import { completeTones } from '../../audio/recipes';
 import { computeStars, type Stats, type Targets } from '../../engine';
+import { useT } from '../../i18n/useT';
 import { resultKeyAction } from '../../input/lessonKeys';
 import { ConfettiBurst } from './ConfettiBurst';
 
@@ -16,9 +17,9 @@ type Props = {
   readonly onMap: () => void;
 };
 
-const Stars = ({ n }: { n: number }) => (
+const Stars = ({ n, label }: { n: number; label: string }) => (
   <div className="text-4xl tracking-widest">
-    <span className="sr-only">{`${n} of 5 stars`}</span>
+    <span className="sr-only">{label}</span>
     {[1, 2, 3, 4, 5].map((i) => (
       <span
         key={i}
@@ -36,7 +37,7 @@ const Metric = ({ label, value, need }: { label: string; value: string; need?: s
   <div>
     <div className="text-sm text-sub">{label}</div>
     <div className="text-4xl text-main">{value}</div>
-    {need && <div className="text-xs text-sub">need {need}</div>}
+    {need && <div className="text-xs text-sub">{need}</div>}
   </div>
 );
 
@@ -66,31 +67,36 @@ const useChime = (stars: number, passed: boolean, volume: number) => {
 
 export const Results = ({ stats, targets, errors, lang, volume, onNext, onRetry, onMap }: Props) => {
   useResultKeys({ onNext, onRetry, onMap });
+  const { t } = useT();
   const grade = targets ? computeStars(stats, targets) : null;
   useChime(grade?.stars ?? 1, grade?.passed ?? true, volume);
   const missed = Object.entries(errors).sort((a, b) => b[1] - a[1]);
   return (
     <section className="fade-in relative flex flex-col items-center gap-6 text-center">
       {grade?.stars === 5 && <ConfettiBurst rng={Math.random} />}
-      {grade ? <Stars n={grade.stars} /> : <div className="text-4xl text-main">✓ done</div>}
-      {grade && !grade.passed && <p className="text-error">Not passed yet. Try again (Tab).</p>}
-      {grade?.platinum && <p className="text-main">Platinum: perfect accuracy!</p>}
+      {grade ? (
+        <Stars n={grade.stars} label={t('results.stars', { n: grade.stars })} />
+      ) : (
+        <div className="text-4xl text-main">{t('results.done')}</div>
+      )}
+      {grade && !grade.passed && <p className="text-error">{t('results.notPassed')}</p>}
+      {grade?.platinum && <p className="text-main">{t('results.platinum')}</p>}
       <div className="flex gap-12">
         <Metric
-          label="wpm"
+          label={t('stats.wpm')}
           value={stats.wpm.toFixed(0)}
-          need={targets ? `${targets.minWpm}, goal ${targets.goalWpm}` : undefined}
+          need={targets ? t('results.needWpm', { min: targets.minWpm, goal: targets.goalWpm }) : undefined}
         />
         <Metric
-          label="accuracy"
+          label={t('results.accuracy')}
           value={`${stats.accuracy.toFixed(0)}%`}
-          need={targets ? `${targets.minAcc}%` : undefined}
+          need={targets ? t('results.needAcc', { min: targets.minAcc }) : undefined}
         />
-        <Metric label="time" value={`${(stats.elapsedMs / 1000).toFixed(0)}s`} />
+        <Metric label={t('results.time')} value={t('results.seconds', { n: (stats.elapsedMs / 1000).toFixed(0) })} />
       </div>
       {missed.length > 0 && (
         <p className="text-sm text-sub">
-          missed:{' '}
+          {t('results.missed')}{' '}
           {missed.map(([ch, n]) => (
             <span key={ch} lang={lang} className="mx-1 text-error">
               {ch === ' ' ? '␣' : ch}×{n}
@@ -104,21 +110,21 @@ export const Results = ({ stats, targets, errors, lang, volume, onNext, onRetry,
           onClick={onNext}
           className="rounded bg-main px-4 py-2 text-bg focus-visible:outline-2 focus-visible:outline-main focus-visible:outline-offset-2"
         >
-          next ⏎
+          {t('results.next')}
         </button>
         <button
           type="button"
           onClick={onRetry}
           className="rounded bg-sub-alt px-4 py-2 focus-visible:outline-2 focus-visible:outline-main focus-visible:outline-offset-2"
         >
-          retry ⇥
+          {t('results.retry')}
         </button>
         <button
           type="button"
           onClick={onMap}
           className="rounded bg-sub-alt px-4 py-2 focus-visible:outline-2 focus-visible:outline-main focus-visible:outline-offset-2"
         >
-          course map esc
+          {t('results.map')}
         </button>
       </div>
     </section>

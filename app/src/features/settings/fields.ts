@@ -1,94 +1,97 @@
+import type { MessageKey } from '../../i18n/translate';
 import type { CHOICES, ChoiceKey, Settings } from '../../settings/schema';
-import { THEMES } from '../../theme/themes';
+import { THEME_IDS } from '../../theme/themes';
 
 type BoolKey = { [K in keyof Settings]: Settings[K] extends boolean ? K : never }[keyof Settings];
 
-type Option<K extends ChoiceKey> = { readonly value: (typeof CHOICES)[K][number]; readonly label: string };
+type Option<K extends ChoiceKey> = { readonly value: (typeof CHOICES)[K][number]; readonly label: MessageKey };
 
 // Choice fields cover every key in CHOICES, so a new choice setting only needs its CHOICES entry and a field here.
 type ChoiceField = {
   [K in ChoiceKey]: {
     readonly kind: 'choice';
     readonly key: K;
-    readonly label: string;
-    readonly hint?: string;
+    readonly label: MessageKey;
+    readonly hint?: MessageKey;
     readonly options: readonly Option<K>[];
   };
 }[ChoiceKey];
 
 export type Field =
-  { readonly kind: 'toggle'; readonly key: BoolKey; readonly label: string; readonly hint?: string } | ChoiceField;
+  | { readonly kind: 'toggle'; readonly key: BoolKey; readonly label: MessageKey; readonly hint?: MessageKey }
+  | ChoiceField;
 
-export type FieldGroup = { readonly id: string; readonly title: string; readonly fields: readonly Field[] };
+export type FieldGroup = { readonly id: string; readonly title: MessageKey; readonly fields: readonly Field[] };
 
 export const FIELD_GROUPS: readonly FieldGroup[] = [
   {
     id: 'typing',
-    title: 'Typing',
+    title: 'settings.group.typing',
     fields: [
       {
         kind: 'choice',
         key: 'layoutMode',
-        label: 'Keyboard layout',
+        label: 'settings.layoutMode',
         options: [
-          { value: 'native', label: 'Use my OS layout' },
-          { value: 'emulated', label: 'Emulate the course layout on any keyboard' },
+          { value: 'native', label: 'settings.layoutMode.native' },
+          { value: 'emulated', label: 'settings.layoutMode.emulated' },
         ],
       },
-      {
-        kind: 'toggle',
-        key: 'blockOnError',
-        label: 'Stop on error',
-        hint: 'The caret waits until you type the right key.',
-      },
-      { kind: 'toggle', key: 'backspace', label: 'Allow backspace' },
-      {
-        kind: 'toggle',
-        key: 'strictShift',
-        label: 'Enforce the opposite-hand Shift',
-        hint: 'Capital letters and Shift symbols only count when typed with the Shift key on the other hand.',
-      },
+      { kind: 'toggle', key: 'blockOnError', label: 'settings.blockOnError', hint: 'settings.blockOnError.hint' },
+      { kind: 'toggle', key: 'backspace', label: 'settings.backspace' },
+      { kind: 'toggle', key: 'strictShift', label: 'settings.strictShift', hint: 'settings.strictShift.hint' },
     ],
   },
   {
     id: 'display',
-    title: 'Display',
+    title: 'settings.group.display',
     fields: [
-      { kind: 'toggle', key: 'showKeyboard', label: 'On-screen keyboard' },
-      { kind: 'toggle', key: 'liveStats', label: 'Live speed and accuracy' },
+      { kind: 'toggle', key: 'showKeyboard', label: 'settings.showKeyboard' },
+      { kind: 'toggle', key: 'liveStats', label: 'settings.liveStats' },
       {
         kind: 'choice',
         key: 'theme',
-        label: 'Theme',
-        options: THEMES.map(({ id, name }) => ({ value: id, label: name })),
+        label: 'settings.theme',
+        options: THEME_IDS.map((id) => ({ value: id, label: `theme.${id}` as const })),
       },
       {
         kind: 'choice',
         key: 'textSize',
-        label: 'Lesson text size',
-        options: [
-          { value: 'xs', label: 'Extra small' },
-          { value: 's', label: 'Small' },
-          { value: 'm', label: 'Medium' },
-          { value: 'l', label: 'Large' },
-          { value: 'xl', label: 'Extra large' },
-        ],
+        label: 'settings.textSize',
+        options: (['xs', 's', 'm', 'l', 'xl'] as const).map((size) => ({
+          value: size,
+          label: `textSize.${size}` as const,
+        })),
       },
     ],
   },
   {
     id: 'sound',
-    title: 'Sound',
+    title: 'settings.group.sound',
     fields: [
       {
         kind: 'choice',
         key: 'sound',
-        label: 'Typing sounds',
+        label: 'settings.sound',
+        options: (['off', 'soft', 'normal', 'loud'] as const).map((level) => ({
+          value: level,
+          label: `sound.${level}` as const,
+        })),
+      },
+    ],
+  },
+  {
+    id: 'language',
+    title: 'settings.group.language',
+    fields: [
+      {
+        kind: 'choice',
+        key: 'uiLanguage',
+        label: 'settings.language',
+        // Each language is named in itself, whatever the interface language.
         options: [
-          { value: 'off', label: 'Off' },
-          { value: 'soft', label: 'Soft' },
-          { value: 'normal', label: 'Normal' },
-          { value: 'loud', label: 'Loud' },
+          { value: 'en', label: 'language.en' },
+          { value: 'ar', label: 'language.ar' },
         ],
       },
     ],

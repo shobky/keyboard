@@ -16,13 +16,11 @@ export type ThemeToken =
 
 export type Theme = {
   readonly id: ThemeId;
-  readonly name: string;
   readonly colors: Readonly<Record<ThemeToken, string>>;
 };
 
 const SERIKA_DARK: Theme = {
   id: 'serika-dark',
-  name: 'Serika dark',
   colors: {
     bg: '#323437',
     main: '#e2b714',
@@ -43,7 +41,6 @@ export const THEMES: readonly Theme[] = [
   SERIKA_DARK,
   {
     id: 'light',
-    name: 'Light',
     colors: {
       bg: '#f4f1ea',
       main: '#7f5a00',
@@ -61,7 +58,6 @@ export const THEMES: readonly Theme[] = [
   },
   {
     id: 'high-contrast',
-    name: 'High contrast',
     colors: {
       bg: '#000000',
       main: '#ffd60a',

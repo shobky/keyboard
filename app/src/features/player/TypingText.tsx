@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { charStatus, cursorOf, isFinished, type EngineState } from '../../engine';
 import type { TextSize } from '../../settings/schema';
 import { TypingCaret } from './TypingCaret';
+import { useT } from '../../i18n/useT';
 import { textSizeRem } from './textSize';
 import { useCaret } from './useCaret';
 
@@ -30,6 +31,7 @@ const classFor = (state: EngineState, i: number, ch: string): string => {
  */
 export const TypingText = ({ state, rtl, lang, size }: Props) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const { t } = useT();
   const cursor = cursorOf(state);
   const caret = useCaret(containerRef, cursor, isFinished(state), rtl);
   return (
@@ -41,7 +43,7 @@ export const TypingText = ({ state, rtl, lang, size }: Props) => {
       style={{ fontSize: `${textSizeRem(size, rtl)}rem` }}
       // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- no native element groups non-form text; group makes the label count
       role="group"
-      aria-label="Lesson text"
+      aria-label={t('lesson.text')}
     >
       <TypingCaret caret={caret} error={charStatus(state, cursor) === 'current-error'} />
       {tokenize(state.expected).map((token) =>

@@ -24,9 +24,13 @@ body,
   min-height: 100%;
   background: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-mono);
 }
 
+/* The font follows the nearest lang, so an Arabic interface uses Vazirmatn and English content stays monospace. */
+html,
+[lang='en'] {
+  font-family: var(--font-mono);
+}
 [lang='ar'] {
   font-family: var(--font-arabic);
 }

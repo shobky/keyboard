@@ -47,4 +47,9 @@ describe('sanitizeSettings', () => {
     expect(sanitizeSettings({ sound: 'off' }).sound).toBe('off');
     expect(sanitizeSettings({ sound: 'max' }).sound).toBe('soft');
   });
+
+  it('keeps a valid interface language', () => {
+    expect(sanitizeSettings({ uiLanguage: 'ar' }).uiLanguage).toBe('ar');
+    expect(sanitizeSettings({ uiLanguage: 'fr' }).uiLanguage).toBe('en');
+  });
 });

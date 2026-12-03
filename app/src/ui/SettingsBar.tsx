@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useT } from '../i18n/useT';
 import { useSettings } from '../settings/store';
 
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-main';
@@ -13,17 +14,18 @@ const blurAfter = (fn: () => void) => (e: React.MouseEvent<HTMLButtonElement>) =
 
 export const SettingsBar = () => {
   const settings = useSettings();
+  const { t } = useT();
   const emulated = settings.layoutMode === 'emulated';
   return (
-    <nav className="flex flex-wrap items-center gap-1 text-sm" aria-label="Settings">
+    <nav className="flex flex-wrap items-center gap-1 text-sm" aria-label={t('nav.label')}>
       <button
         type="button"
         className={pill(emulated)}
         aria-pressed={emulated}
-        title="Map physical keys through the course layout, e.g. learn Arabic on a US keyboard"
+        title={t('nav.emulateHint')}
         onClick={blurAfter(() => settings.set({ layoutMode: emulated ? 'native' : 'emulated' }))}
       >
-        emulate layout
+        {t('nav.emulate')}
       </button>
       <button
         type="button"
@@ -31,10 +33,10 @@ export const SettingsBar = () => {
         aria-pressed={settings.showKeyboard}
         onClick={blurAfter(() => settings.set({ showKeyboard: !settings.showKeyboard }))}
       >
-        keyboard
+        {t('nav.keyboard')}
       </button>
       <Link to="/settings" className={`rounded px-2 py-1 text-sub hover:text-text ${FOCUS}`}>
-        settings
+        {t('nav.settings')}
       </Link>
     </nav>
   );

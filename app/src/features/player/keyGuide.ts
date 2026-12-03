@@ -55,17 +55,3 @@ export const keyForCode = (layout: Layout, id: string): KeyTarget | null => {
   if (!key) return null;
   return { key, shift: shifted ? shiftFor(key.finger) : null };
 };
-
-const FINGER_NAMES: Record<Finger, string> = {
-  'L-pinky': 'left pinky',
-  'L-ring': 'left ring finger',
-  'L-middle': 'left middle finger',
-  'L-index': 'left index finger',
-  'R-index': 'right index finger',
-  'R-middle': 'right middle finger',
-  'R-ring': 'right ring finger',
-  'R-pinky': 'right pinky',
-  thumb: 'thumb',
-};
-
-export const fingerName = (finger: Finger): string => FINGER_NAMES[finger];

@@ -2,6 +2,7 @@ import { VOLUME } from '../../audio/recipes';
 import { computeStars, cursorOf, isFinished, stats } from '../../engine';
 import type { Course, Layout, Lesson } from '../../content/types';
 import { useSettings } from '../../settings/store';
+import { useT } from '../../i18n/useT';
 import { resultAnnouncement } from './announce';
 import { keyForText } from './keyGuide';
 import { OnScreenKeyboard } from './OnScreenKeyboard';
@@ -22,6 +23,7 @@ type Props = {
 
 export const Player = ({ course, layout, lesson, text, onNext, onRetry, onMap }: Props) => {
   const settings = useSettings();
+  const { t } = useT();
   const { state, wrongLayout, shiftHint } = useTyping(text, layout, settings, onRetry, lesson);
   // oxlint-disable-next-line react/purity -- live WPM reads the clock on each keystroke render; final stats pin to finishedAt
   const live = stats(state, performance.now());
@@ -30,6 +32,7 @@ export const Player = ({ course, layout, lesson, text, onNext, onRetry, onMap }:
   const announcement = resultAnnouncement(
     live,
     lesson.scored && lesson.targets ? computeStars(live, lesson.targets) : null,
+    t,
   );
 
   return (
@@ -37,7 +40,9 @@ export const Player = ({ course, layout, lesson, text, onNext, onRetry, onMap }:
       <div className="flex gap-6 text-xl text-main" aria-hidden={!state.startedAt}>
         {settings.liveStats && (
           <>
-            <span>{live.wpm.toFixed(0)} wpm</span>
+            <span>
+              {live.wpm.toFixed(0)} {t('stats.wpm')}
+            </span>
             <span>{live.accuracy.toFixed(0)}%</span>
           </>
         )}
@@ -48,7 +53,7 @@ export const Player = ({ course, layout, lesson, text, onNext, onRetry, onMap }:
       {wrongLayout && <WrongLayoutBanner onEmulate={() => settings.set({ layoutMode: 'emulated' })} />}
       <TypingText state={state} rtl={course.rtl} lang={course.language} size={settings.textSize} />
       <output className="block min-h-5 text-sm text-error">
-        {shiftHint && `Use the ${shiftHint === 'ShiftLeft' ? 'left' : 'right'} Shift key.`}
+        {shiftHint && t('lesson.shiftHint', { side: t(shiftHint === 'ShiftLeft' ? 'side.left' : 'side.right') })}
       </output>
       {done ? (
         <Results
@@ -71,7 +76,7 @@ export const Player = ({ course, layout, lesson, text, onNext, onRetry, onMap }:
           />
         )
       )}
-      {!state.startedAt && <p className="text-center text-sm text-sub">Start typing to begin.</p>}
+      {!state.startedAt && <p className="text-center text-sm text-sub">{t('lesson.start')}</p>}
       <output aria-live="polite" className="sr-only">
         {done ? announcement : ''}
       </output>
