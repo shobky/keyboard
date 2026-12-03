@@ -14,7 +14,7 @@ Baseline at planning time: `npm run typecheck` exits 0; the app has 33 unit test
 | 002 | [Visible feedback on a wrong key with stop-on-error](002-wrong-key-feedback.md) | P1 | S | — | DONE |
 | 003 | [Accessibility and bidi fixes](003-accessibility-and-bidi.md) | P1 | M | — | DONE (live region is `<output>`, stars use sr-only text: oxlint `prefer-tag-over-role`; `role="group"` kept with an inline suppression) |
 | 004 | [Enforce code conventions (oxlint + Prettier in CI)](004-enforce-code-conventions.md) | P2 | S–M | — | DONE (lint runs from repo root: oxlint rejects `..` paths; `react/purity` suppressed inline at Player live stats) |
-| 005 | [Settings page and validated settings model](005-settings-page-and-model.md) | P1 | M | — (004 recommended first) | TODO |
+| 005 | [Settings page and validated settings model](005-settings-page-and-model.md) | P1 | M | — (004 recommended first) | DONE (choice-field keys are derived from `CHOICES`, so a new choice setting needs no union edit) |
 | 006 | [Typing-rule enforcement (repeat, Tab/Enter, R, opposite-hand Shift)](006-typing-rule-enforcement.md) | P2 | M | 001, 005 | TODO |
 | 007 | [Themes (light, high contrast) and text size](007-themes-and-text-size.md) | P2 | M | 005 | TODO |
 | 008 | [Generated Web Audio sound kit](008-generated-sound-kit.md) | P2 | M | 005 | TODO |

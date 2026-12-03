@@ -34,8 +34,12 @@ export const Player = ({ course, layout, lesson, text, onNext, onRetry, onMap }:
   return (
     <div className="flex flex-col gap-10">
       <div className="flex gap-6 text-xl text-main" aria-hidden={!state.startedAt}>
-        <span>{live.wpm.toFixed(0)} wpm</span>
-        <span>{live.accuracy.toFixed(0)}%</span>
+        {settings.liveStats && (
+          <>
+            <span>{live.wpm.toFixed(0)} wpm</span>
+            <span>{live.accuracy.toFixed(0)}%</span>
+          </>
+        )}
         <span className="text-sub">
           {cursor}/{state.expected.length}
         </span>
