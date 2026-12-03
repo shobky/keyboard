@@ -2,7 +2,7 @@
 
 A desktop-first **PWA to learn and practise touch typing, Arabic first, then English**: the guided, lesson-by-lesson course of TypingClub with the minimal, fast, themeable feel of MonkeyType. No videos, only hands-on practice.
 
-> **Status: M1, scaffold + typing engine.** Every lesson of both courses is playable in the browser (native or emulated layout, stars on the results screen). Progress is not saved yet; that comes in M2.
+> **Status: M1 + polish (settings, themes, sounds, caret, EN/AR interface).** Every lesson of both courses is playable in the browser (native or emulated layout, stars on the results screen). Progress is not saved yet; that comes in M2.
 
 ## Run it
 
@@ -13,14 +13,14 @@ npm test              # content tests + app unit tests
 npm run build         # typecheck + production build in app/dist
 ```
 
+No Arabic keyboard? Click **emulate layout** (or the banner that appears when you type Latin letters into an Arabic lesson) and type on the physical keys shown on the on-screen keyboard.
+
 ## Host it
 
 The app is a static site. Any static host works if it serves `index.html` for unknown paths, because routes such as `/learn/ar/...` are client-side.
 
 - **Docker / nginx:** `docker build -t keyboard . && docker run -p 8080:80 keyboard`. The nginx config is in [`deploy/nginx.conf`](deploy/nginx.conf): hashed assets are cached as immutable, and `index.html` is served `no-cache`.
 - **Netlify / Cloudflare Pages:** build command `npm run app:install && npm run build`, publish directory `app/dist`. `app/public/_redirects` provides the SPA fallback.
-
-No Arabic keyboard? Click **emulate layout** (or the banner that appears when you type Latin letters into an Arabic lesson) and type on the physical keys shown on the on-screen keyboard.
 
 ## What's here
 
