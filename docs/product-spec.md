@@ -95,7 +95,7 @@ Reference implementation and tests: `scripts/lib/stars.mjs`. The app re-implemen
 | Native | OS layout matches the course | compare `event.key` |
 | **Emulated** | e.g. US keyboard, learning Arabic | map `event.code` -> char via `content/layouts/*.json`; works with Shift |
 
-Auto-detect on first keypress: if the first expected key is Arabic and the user's first `event.key` is Latin, offer the emulated mode.
+Auto-detect on first keypress: if the first expected key is Arabic and the user's first `event.key` is Latin, offer the emulated mode. Also compare a few `event.code` -> `event.key` pairs against the layout table; on a mismatch (e.g. macOS "Arabic" instead of "Arabic - PC", unverified) offer emulated mode or ask the user to switch to the PC layout, because the finger guide would otherwise be wrong.
 
 ## Lesson player (the heart of the app)
 

@@ -55,6 +55,8 @@ Each milestone ends with something playable and tested. **Status:** M0 (research
 
 ## Questions for the advisor review
 
+0. **Layout fidelity:** `ar-101.json` is from XKB; confirm Windows Arabic 101 and macOS "Arabic - PC" match (M1).
+
 1. **Key order:** is moving `ل ا` second a good trade-off versus TypingClub's identical-physical-order approach?
 2. **Course length:** 231/249 lessons (TypingClub has 684). Is that a good v1, or should sections be trimmed or expanded?
 3. **Star formula and accuracy caps:** the exact thresholds are ours; the handbook only says "speed + accuracy".

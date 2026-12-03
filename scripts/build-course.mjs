@@ -16,8 +16,12 @@ const loadInputs = (course) => ({
   texts: readJson(`content/texts/${course.language}.json`),
 });
 
-const summarize = (built) =>
-  built.sections.map((s) => `  ${s.id.padEnd(10)} ${String(s.lessons.length).padStart(3)} lessons`).join('\n');
+const summarize = (built, outline) =>
+  built.sections.map((s) => {
+    const want = outline.sections.find((o) => o.id === s.id)?.lessons;
+    const gap = want && want > s.lessons.length ? `  (requested ${want}: not enough typable content)` : '';
+    return `  ${s.id.padEnd(10)} ${String(s.lessons.length).padStart(3)} lessons${gap}`;
+  }).join('\n');
 
 const requested = process.argv.slice(2);
 const ids = requested.length ? requested : Object.keys(OUTLINES);
@@ -27,5 +31,5 @@ for (const id of ids) {
   if (!outline) throw new Error(`Unknown course "${id}". Known: ${Object.keys(OUTLINES).join(', ')}`);
   const built = buildCourse(loadInputs(outline));
   writeJson(`content/courses/${id}.json`, built);
-  console.log(`${id}: ${built.lessonCount} lessons\n${summarize(built)}`);
+  console.log(`${id}: ${built.lessonCount} lessons\n${summarize(built, outline)}`);
 }

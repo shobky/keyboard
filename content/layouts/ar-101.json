@@ -3,11 +3,12 @@
   "name": "Arabic (PC 101 / XKB ara)",
   "language": "ar",
   "rtl": true,
-  "source": "X11 xkb symbols/ara (basic) — matches the Windows Arabic (101) layout for the letter keys",
+  "source": "X11 xkb symbols/ara (basic). UNVERIFIED: assumed to match Windows Arabic (101); macOS \"Arabic\" vs \"Arabic - PC\" may differ",
   "notes": [
     "base = unshifted output, shift = Shift output. Multi-character outputs are ligature keys (لا).",
     "Shift hand rule: use the opposite hand's Shift (left-hand keys -> ShiftRight, right-hand keys -> ShiftLeft).",
-    "Harakat (َ ً ُ ٌ ِ ٍ ْ ّ) live on the Shift layer of Q W E R A S X and the backquote key."
+    "Harakat (َ ً ُ ٌ ِ ٍ ْ ّ) live on the Shift layer of Q W E R A S X and the backquote key.",
+    "XKB emits the ligature keys as single presentation-form code points (B = U+FEFB, Shift+B = U+FEF5, Shift+G = U+FEF7, Shift+T = U+FEF9). This file stores their NFKC decomposition (لا لآ لأ لإ). Engines must NFKC-normalize event.key and accept multi-code-point input."
   ],
   "fingers": ["L-pinky", "L-ring", "L-middle", "L-index", "R-index", "R-middle", "R-ring", "R-pinky", "thumb"],
   "keys": [

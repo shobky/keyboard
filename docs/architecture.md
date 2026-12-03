@@ -89,6 +89,7 @@ stats(state, now): { wpm, accuracy, perKey, elapsedMs }
 ```
 
 - `KeyInput` = `{ type: 'char', ch, code, shift, t } | { type: 'backspace', t }`. The adapter layer converts `KeyboardEvent` into it using either `event.key` (native) or the layout table + `event.code` (emulated).
+- **Ligature keys:** on Linux the Arabic `B` key emits one presentation-form code point (`U+FEFB` ﻻ, Shift+B `U+FEF5`, Shift+G `U+FEF7`, Shift+T `U+FEF9`), while lesson text uses the two-character form. The adapter must **NFKC-normalize `event.key`** (NFKC turns `U+FEFB` into `ل` + `ا`), and `reduce` must accept a multi-code-point input and advance the cursor by its length, which breaks the one-keystroke-per-character assumption in `typed[]`. M1 test: one `B` keystroke completes `لا`.
 - **Characters, not keys,** are compared; expected text is split by code points (important for Arabic combining marks).
 - The hot path (keydown → state → caret) bypasses React: the player keeps the state in a ref, updates per-character spans through direct class changes, and publishes to Zustand only on completion or low-frequency ticks.
 - **Playback** replays `typed[].t` against the same text.
