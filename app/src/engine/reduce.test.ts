@@ -66,4 +66,20 @@ describe('reduce', () => {
     expect(typeAll(done, ['ب'])).toBe(done);
     expect(start.entered).toEqual([]);
   });
+
+  it('shows a missed letter at the cursor while block-on-error holds it', () => {
+    const s = typeAll(createState('بت'), ['ت'], BLOCK);
+    expect(charStatus(s, 0)).toBe('current-error');
+  });
+
+  it('turns the missed letter corrected once the right key is typed', () => {
+    const s = typeAll(createState('بت'), ['ت', 'ب'], BLOCK);
+    expect(charStatus(s, 0)).toBe('corrected');
+    expect(charStatus(s, 1)).toBe('current');
+  });
+
+  it('does not carry an error forward in free mode', () => {
+    const s = typeAll(createState('بت'), ['ت'], FREE);
+    expect(charStatus(s, 1)).toBe('current');
+  });
 });

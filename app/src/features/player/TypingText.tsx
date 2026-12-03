@@ -15,7 +15,8 @@ const tokenize = (expected: readonly string[]): Token[] =>
 
 const classFor = (state: EngineState, i: number, ch: string): string => {
   const status = charStatus(state, i);
-  return ch === ' ' && status === 'wrong' ? 'ch-wrong bg-error-extra' : `ch-${status}`;
+  const missed = status === 'wrong' || status === 'current-error';
+  return ch === ' ' && missed ? `ch-${status} bg-error-extra` : `ch-${status}`;
 };
 
 /**

@@ -46,6 +46,11 @@ body,
   text-decoration: underline 3px var(--color-main);
   text-underline-offset: 0.35em;
 }
+.ch-current-error {
+  color: var(--color-error);
+  text-decoration: underline 3px var(--color-error);
+  text-underline-offset: 0.35em;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .fade-in {

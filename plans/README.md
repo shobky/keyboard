@@ -11,7 +11,7 @@ Baseline at planning time: `npm run typecheck` exits 0; the app has 33 unit test
 | Plan | Title | Priority | Effort | Depends on | Status |
 |------|-------|----------|--------|------------|--------|
 | 001 | [Ligature-aware key guide (highlight لا on KeyB)](001-ligature-aware-key-guide.md) | P1 | S | — | DONE |
-| 002 | [Visible feedback on a wrong key with stop-on-error](002-wrong-key-feedback.md) | P1 | S | — | TODO |
+| 002 | [Visible feedback on a wrong key with stop-on-error](002-wrong-key-feedback.md) | P1 | S | — | DONE |
 | 003 | [Accessibility and bidi fixes](003-accessibility-and-bidi.md) | P1 | M | — | TODO |
 | 004 | [Enforce code conventions (oxlint + Prettier in CI)](004-enforce-code-conventions.md) | P2 | S–M | — | DONE (lint runs from repo root: oxlint rejects `..` paths; `react/purity` suppressed inline at Player live stats) |
 | 005 | [Settings page and validated settings model](005-settings-page-and-model.md) | P1 | M | — (004 recommended first) | TODO |
