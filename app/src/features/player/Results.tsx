@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { computeStars, type Stats, type Targets } from '../../engine';
+import { resultKeyAction } from '../../input/lessonKeys';
 
 type Props = {
   readonly stats: Stats;
@@ -32,10 +33,11 @@ const Metric = ({ label, value, need }: { label: string; value: string; need?: s
 
 const useResultKeys = ({ onNext, onRetry, onMap }: Pick<Props, 'onNext' | 'onRetry' | 'onMap'>) =>
   useEffect(() => {
-    const actions: Record<string, () => void> = { Enter: onNext, Tab: onRetry, Escape: onMap };
+    const actions = { next: onNext, retry: onRetry, map: onMap };
     const onKeyDown = (e: KeyboardEvent) => {
-      const action = actions[e.key];
-      if (!action) return;
+      const name = resultKeyAction(e);
+      if (!name) return;
+      const action = actions[name];
       e.preventDefault();
       action();
     };

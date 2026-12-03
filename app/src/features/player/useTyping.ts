@@ -1,43 +1,73 @@
 import { useEffect, useRef, useState } from 'react';
 import { createState, cursorOf, isFinished, reduce, type EngineState } from '../../engine';
 import { looksLikeWrongLayout, toInput } from '../../input/adapter';
-import type { Layout } from '../../content/types';
+import { lessonKeyAction } from '../../input/lessonKeys';
+import { applyShiftRule } from '../../input/shiftRule';
+import type { Layout, Lesson } from '../../content/types';
 import type { Settings } from '../../settings/store';
+import { keyForText, type ShiftSide } from './keyGuide';
+import { useHeldShift } from './useHeldShift';
 
 export type Typing = {
   readonly state: EngineState;
   /** Set when the OS keyboard types Latin while the lesson expects Arabic. */
   readonly wrongLayout: boolean;
+  /** The Shift side the learner should have used, after a strict-Shift miss. */
+  readonly shiftHint: ShiftSide | null;
 };
 
+type Unlocked = Pick<Lesson, 'allowedKeys' | 'allowedShift'>;
+
 /** Listens to window keydown and feeds the pure engine. Remount (via `key`) to restart. */
-export const useTyping = (text: string, layout: Layout, settings: Settings): Typing => {
+export const useTyping = (
+  text: string,
+  layout: Layout,
+  settings: Settings,
+  onRestart: () => void,
+  unlocked: Unlocked,
+): Typing => {
   const [state, setState] = useState(() => createState(text));
   const [wrongLayout, setWrongLayout] = useState(false);
+  const [shiftHint, setShiftHint] = useState<ShiftSide | null>(null);
   // The ref is the source of truth for the handler, so fast typing never reads a stale render.
   const ref = useRef(state);
-  const { layoutMode, blockOnError, backspace } = settings;
+  const held = useHeldShift();
+  const { layoutMode, blockOnError, backspace, strictShift } = settings;
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const current = ref.current;
+      // Once finished, Results owns Tab and Enter; checking lesson keys first would fire them twice.
       if (isFinished(current)) return;
-      const input = toInput(e, layoutMode, layout, performance.now());
-      if (!input) return;
+      const action = lessonKeyAction(e, current.keystrokes.length > 0);
+      if (action) {
+        e.preventDefault();
+        if (action === 'restart') onRestart();
+        return;
+      }
+      const raw = toInput(e, layoutMode, layout, performance.now());
+      if (!raw) return;
       e.preventDefault();
-      const first = current.keystrokes.length === 0;
-      if (layoutMode === 'native' && first && looksLikeWrongLayout(input, current.expected[cursorOf(current)])) {
+      const cursor = cursorOf(current);
+      const target = strictShift ? keyForText(layout, current.expected.slice(cursor, cursor + 3), unlocked) : null;
+      const { input, hint } = applyShiftRule(raw, target, held.current);
+      if (
+        layoutMode === 'native' &&
+        current.keystrokes.length === 0 &&
+        looksLikeWrongLayout(input, current.expected[cursor])
+      ) {
         setWrongLayout(true);
         return;
       }
       setWrongLayout(false);
+      if (input.type === 'char') setShiftHint(hint);
       const next = reduce(current, input, { blockOnError, backspace });
       ref.current = next;
       setState(next);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [layoutMode, layout, blockOnError, backspace]);
+  }, [layoutMode, layout, blockOnError, backspace, strictShift, onRestart, unlocked, held]);
 
-  return { state, wrongLayout };
+  return { state, wrongLayout, shiftHint };
 };

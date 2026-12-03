@@ -82,4 +82,18 @@ describe('reduce', () => {
     const s = typeAll(createState('بت'), ['ت'], FREE);
     expect(charStatus(s, 1)).toBe('current');
   });
+
+  it('counts a rule-broken keystroke as an error and holds the caret in block mode', () => {
+    const s = reduce(createState('بت'), { type: 'char', ch: 'ب', t: 1000, ruleBroken: true }, BLOCK);
+    expect(cursorOf(s)).toBe(0);
+    expect(s.errors).toEqual({ ب: 1 });
+    expect(s.keystrokes[0]?.ok).toBe(false);
+  });
+
+  it('advances past a rule-broken keystroke in free mode but marks the slot flawed', () => {
+    const s = reduce(createState('بت'), { type: 'char', ch: 'ب', t: 1000, ruleBroken: true }, FREE);
+    // The right letter was entered, so the slot renders as corrected (an error was counted), not wrong.
+    expect(charStatus(s, 0)).toBe('corrected');
+    expect(s.errors).toEqual({ ب: 1 });
+  });
 });

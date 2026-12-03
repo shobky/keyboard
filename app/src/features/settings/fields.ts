@@ -41,6 +41,12 @@ export const FIELD_GROUPS: readonly FieldGroup[] = [
         hint: 'The caret waits until you type the right key.',
       },
       { kind: 'toggle', key: 'backspace', label: 'Allow backspace' },
+      {
+        kind: 'toggle',
+        key: 'strictShift',
+        label: 'Enforce the opposite-hand Shift',
+        hint: 'Capital letters and Shift symbols only count when typed with the Shift key on the other hand.',
+      },
     ],
   },
   {

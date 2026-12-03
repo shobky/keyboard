@@ -6,6 +6,7 @@ export type Settings = {
   readonly backspace: boolean;
   readonly showKeyboard: boolean;
   readonly liveStats: boolean;
+  readonly strictShift: boolean;
 };
 
 export const DEFAULTS: Settings = {
@@ -14,6 +15,7 @@ export const DEFAULTS: Settings = {
   backspace: true,
   showKeyboard: true,
   liveStats: true,
+  strictShift: false,
 };
 
 /** Allowed values for every non-boolean setting. Booleans are checked by type. */

@@ -13,11 +13,17 @@ const finishIfDone = (state: EngineState, t: number): EngineState =>
 const backspace = (state: EngineState, opts: EngineOptions): EngineState =>
   opts.backspace && cursorOf(state) > 0 ? { ...state, entered: state.entered.slice(0, -1) } : state;
 
-const typeChars = (state: EngineState, ch: string, t: number, opts: EngineOptions): EngineState => {
+const typeChars = (
+  state: EngineState,
+  ch: string,
+  t: number,
+  ruleBroken: boolean,
+  opts: EngineOptions,
+): EngineState => {
   const cursor = cursorOf(state);
   const input = codePoints(ch);
   const target = state.expected.slice(cursor, cursor + input.length);
-  const ok = input.length > 0 && target.join('') === ch;
+  const ok = !ruleBroken && input.length > 0 && target.join('') === ch;
   const started = { ...state, startedAt: state.startedAt ?? t };
   const keystrokes = [...state.keystrokes, { ch, t, ok }];
 
@@ -38,5 +44,7 @@ const typeChars = (state: EngineState, ch: string, t: number, opts: EngineOption
 /** Pure typing reducer: returns the next state for one input event. */
 export const reduce = (state: EngineState, input: KeyInput, opts: EngineOptions): EngineState => {
   if (isFinished(state)) return state;
-  return input.type === 'backspace' ? backspace(state, opts) : typeChars(state, input.ch, input.t, opts);
+  return input.type === 'backspace'
+    ? backspace(state, opts)
+    : typeChars(state, input.ch, input.t, input.ruleBroken ?? false, opts);
 };

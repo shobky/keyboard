@@ -31,4 +31,9 @@ describe('sanitizeSettings', () => {
     sanitizeSettings(raw);
     expect(raw).toEqual({ layoutMode: 'emulated', extra: 1 });
   });
+
+  it('keeps a stored strictShift and defaults it to off', () => {
+    expect(DEFAULTS.strictShift).toBe(false);
+    expect(sanitizeSettings({ strictShift: true })).toEqual({ ...DEFAULTS, strictShift: true });
+  });
 });

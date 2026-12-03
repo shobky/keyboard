@@ -1,5 +1,7 @@
 /** One accepted input event: a printable string (possibly several code points, e.g. the لا key) or a backspace. */
-export type KeyInput = { type: 'char'; ch: string; t: number } | { type: 'backspace'; t: number };
+export type KeyInput =
+  /** `ruleBroken`: the right character, typed in a way a lesson rule forbids (e.g. the wrong-side Shift). */
+  { type: 'char'; ch: string; t: number; ruleBroken?: boolean } | { type: 'backspace'; t: number };
 
 export type Keystroke = { readonly ch: string; readonly t: number; readonly ok: boolean };
 
