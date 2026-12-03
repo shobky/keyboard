@@ -20,11 +20,16 @@ describe('toInput (native)', () => {
   });
 
   it('ignores named keys and shortcuts but not AltGr', () => {
-    for (const key of ['Shift', 'Dead', 'Process', 'Unidentified', 'ArrowLeft', 'F5', 'Enter', 'Tab']) {
+    for (const key of ['Shift', 'Dead', 'Process', 'ArrowLeft', 'F5', 'Enter', 'Tab']) {
       expect(toInput(ev(key, 'X'), 'native', layout, 0)).toBeNull();
     }
     expect(toInput(ev('c', 'KeyC', { ctrlKey: true }), 'native', layout, 0)).toBeNull();
     expect(toInput(ev('€', 'KeyE', { ctrlKey: true, altKey: true }), 'native', layout, 0)).not.toBeNull();
+  });
+
+  it('falls back to the layout table when the OS reports Unidentified', () => {
+    expect(toInput(ev('Unidentified', 'KeyB'), 'native', layout, 0)).toMatchObject({ ch: 'لا' });
+    expect(toInput(ev('Unidentified', 'ShiftLeft'), 'native', layout, 0)).toBeNull();
   });
 
   it('maps Backspace', () => {

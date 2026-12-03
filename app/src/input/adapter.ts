@@ -27,11 +27,17 @@ const fromLayout = (e: KeyLike, layout: Layout): string | null => {
   return out.trim() === '' ? null : out;
 };
 
+const fromKey = (e: KeyLike, layout: Layout): string | null => {
+  // Some OS layouts report a ligature key (لا) as Unidentified; the layout table still knows it.
+  if (e.key === 'Unidentified') return fromLayout(e, layout);
+  return NAMED_KEY.test(e.key) ? null : e.key;
+};
+
 /** Convert a keyboard event into an engine input, or null if it should be ignored. */
 export const toInput = (e: KeyLike, mode: LayoutMode, layout: Layout, t: number): KeyInput | null => {
   if (isShortcut(e)) return null;
   if (e.key === 'Backspace') return { type: 'backspace', t };
-  const ch = mode === 'emulated' ? fromLayout(e, layout) : NAMED_KEY.test(e.key) ? null : e.key;
+  const ch = mode === 'emulated' ? fromLayout(e, layout) : fromKey(e, layout);
   return ch ? { type: 'char', ch: normalizeInput(ch), t } : null;
 };
 
