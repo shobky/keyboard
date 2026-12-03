@@ -10,19 +10,27 @@ Baseline at planning time: `npm run typecheck` exits 0; the app has 33 unit test
 
 | Plan | Title | Priority | Effort | Depends on | Status |
 |------|-------|----------|--------|------------|--------|
-| 001 | [Ligature-aware key guide (highlight لا on KeyB)](001-ligature-aware-key-guide.md) | P1 | S | — | DONE |
-| 002 | [Visible feedback on a wrong key with stop-on-error](002-wrong-key-feedback.md) | P1 | S | — | DONE |
-| 003 | [Accessibility and bidi fixes](003-accessibility-and-bidi.md) | P1 | M | — | DONE (live region is `<output>`, stars use sr-only text: oxlint `prefer-tag-over-role`; `role="group"` kept with an inline suppression) |
-| 004 | [Enforce code conventions (oxlint + Prettier in CI)](004-enforce-code-conventions.md) | P2 | S–M | — | DONE (lint runs from repo root: oxlint rejects `..` paths; `react/purity` suppressed inline at Player live stats) |
-| 005 | [Settings page and validated settings model](005-settings-page-and-model.md) | P1 | M | — (004 recommended first) | DONE (choice-field keys are derived from `CHOICES`, so a new choice setting needs no union edit) |
-| 006 | [Typing-rule enforcement (repeat, Tab/Enter, R, opposite-hand Shift)](006-typing-rule-enforcement.md) | P2 | M | 001, 005 | DONE (free mode: a wrong-Shift letter renders `corrected`, not `wrong`, since the right letter is entered; hint uses `<output>`) |
-| 007 | [Themes (light, high contrast) and text size](007-themes-and-text-size.md) | P2 | M | 005 | DONE |
-| 008 | [Generated Web Audio sound kit](008-generated-sound-kit.md) | P2 | M | 005 | DONE (not checked by ear: no audio output in the test browser) |
-| 009 | [Smooth RTL-aware caret and key shake](009-smooth-caret-and-key-feedback.md) | P2 | M | 001, 002 | DONE (component is `TypingCaret.tsx`: `Caret.tsx` clashes with `caret.ts` on case-insensitive Windows paths; Arabic joining measured unchanged) |
-| 010 | [Star animation, confetti and focus mode](010-results-celebration-and-focus-mode.md) | P3 | M | (007, 008 nice-to-have) | DONE (component is `ConfettiBurst.tsx`, same case-clash as 009; pieces built once from an injected rng) |
-| 011 | [Localize the UI (EN/AR, RTL chrome)](011-localize-ui-en-ar.md) | P2 | L | 005; run last | DONE (Arabic UI strings need a native-speaker review; index.css font rule moved to `html` so the UI font follows `lang`) |
+| 001 | [Ligature-aware key guide (highlight لا on KeyB)](001-ligature-aware-key-guide.md) | P1 | S | — | DONE, verified at `7d5df7c` |
+| 002 | [Visible feedback on a wrong key with stop-on-error](002-wrong-key-feedback.md) | P1 | S | — | DONE, verified at `7d5df7c` |
+| 003 | [Accessibility and bidi fixes](003-accessibility-and-bidi.md) | P1 | M | — | DONE, verified at `7d5df7c` (live region is `<output>`, stars use sr-only text: oxlint `prefer-tag-over-role`; `role="group"` kept with an inline suppression) |
+| 004 | [Enforce code conventions (oxlint + Prettier in CI)](004-enforce-code-conventions.md) | P2 | S–M | — | DONE, verified at `7d5df7c` (lint runs from repo root: oxlint rejects `..` paths; `react/purity` suppressed inline at Player live stats) |
+| 005 | [Settings page and validated settings model](005-settings-page-and-model.md) | P1 | M | — (004 recommended first) | DONE, verified at `7d5df7c` (choice-field keys are derived from `CHOICES`, so a new choice setting needs no union edit) |
+| 006 | [Typing-rule enforcement (repeat, Tab/Enter, R, opposite-hand Shift)](006-typing-rule-enforcement.md) | P2 | M | 001, 005 | DONE, verified at `7d5df7c` (free mode: a wrong-Shift letter renders `corrected`, not `wrong`, since the right letter is entered; hint uses `<output>`) |
+| 007 | [Themes (light, high contrast) and text size](007-themes-and-text-size.md) | P2 | M | 005 | DONE, verified at `7d5df7c` |
+| 008 | [Generated Web Audio sound kit](008-generated-sound-kit.md) | P2 | M | 005 | DONE, verified at `7d5df7c` (not checked by ear: no audio output in the test browser) |
+| 009 | [Smooth RTL-aware caret and key shake](009-smooth-caret-and-key-feedback.md) | P2 | M | 001, 002 | DONE, verified at `7d5df7c` (component is `TypingCaret.tsx`: `Caret.tsx` clashes with `caret.ts` on case-insensitive Windows paths; Arabic joining measured unchanged) |
+| 010 | [Star animation, confetti and focus mode](010-results-celebration-and-focus-mode.md) | P3 | M | (007, 008 nice-to-have) | DONE, verified at `7d5df7c` (component is `ConfettiBurst.tsx`, same case-clash as 009; pieces built once from an injected rng) |
+| 011 | [Localize the UI (EN/AR, RTL chrome)](011-localize-ui-en-ar.md) | P2 | L | 005; run last | DONE, verified at `7d5df7c` (Arabic UI strings need a native-speaker review; index.css font rule moved to `html` so the UI font follows `lang`) |
 
 Status values: TODO | IN PROGRESS | DONE | BLOCKED (with one-line reason) | REJECTED (with one-line rationale)
+
+## Reconcile log
+
+- **2026-12-03, at `7d5df7c`:** all 11 plans verified. At HEAD every plan's Done-criteria command gives its expected result; typecheck, 113 app tests, 15 content tests, lint and format check pass, and `content/courses` regenerates byte-identical. No BLOCKED, IN PROGRESS or TODO plans remain.
+- **Still open (not plan failures; for the maintainer):**
+  - The Arabic UI strings in `app/src/i18n/messages.ar.ts` need a native-speaker review before release. That covers everything outside plan 011's table: settings labels, hints and options; theme, text-size and sound names; `announce.*`; `lesson.shiftHint`; `lesson.text`; `results.seconds`; `nav.label`; `banner.layoutName`.
+  - Only synthetic key events were used in browser checks, so these are untested by hand: sounds and the AudioContext unlock (008), R/Ctrl+R on results (006), reduced-motion behaviour, and caret re-placement on resize or line wrap (009/010), plus a first visit with an Arabic browser language (011).
+  - `.claude/launch.json` gained an `app-5180` config with `--bypass-lock`. This is session tooling: keep it or revert it.
 
 ## Dependency notes
 
