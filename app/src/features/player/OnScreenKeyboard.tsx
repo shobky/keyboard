@@ -1,0 +1,52 @@
+import type { Finger, Layout, LayoutKey } from '../../content/types';
+import type { KeyTarget } from './keyGuide';
+
+const ROWS = ['number', 'top', 'home', 'bottom', 'space'] as const;
+
+const FINGER_COLOR: Record<Finger, string> = {
+  'L-pinky': '#c678dd', 'L-ring': '#61afef', 'L-middle': '#98c379', 'L-index': '#e5c07b',
+  'R-index': '#e5c07b', 'R-middle': '#98c379', 'R-ring': '#61afef', 'R-pinky': '#c678dd', thumb: '#646669',
+};
+
+type Props = { readonly layout: Layout; readonly target: KeyTarget | null; readonly hold?: string };
+
+const Key = ({ k, active, held }: { k: LayoutKey; active: boolean; held: boolean }) => (
+  <div
+    className={`flex h-11 flex-col items-center justify-center rounded border-b-4 text-base transition-colors duration-100 ${
+      k.code === 'Space' ? 'w-80' : 'w-11'
+    } ${active ? 'bg-main text-bg' : held ? 'bg-sub/40 text-text' : 'bg-sub-alt text-text'}`}
+    style={{ borderBottomColor: FINGER_COLOR[k.finger] }}
+    lang={/\p{Script=Arabic}/u.test(k.base) ? 'ar' : undefined}
+  >
+    <span className="text-[0.6rem] leading-none opacity-50">{k.shift.trim()}</span>
+    <span className="leading-tight">{k.base.trim()}</span>
+  </div>
+);
+
+const ShiftKey = ({ side, active }: { side: string; active: boolean }) => (
+  <div
+    className={`flex h-11 w-20 items-center justify-center rounded text-xs ${
+      active ? 'bg-main text-bg' : 'bg-sub-alt text-sub'
+    }`}
+  >
+    shift
+    <span className="sr-only">{side}</span>
+  </div>
+);
+
+/** The layout drawn in physical (left-to-right) order, highlighting the next key and its Shift. */
+export const OnScreenKeyboard = ({ layout, target, hold }: Props) => (
+  <div dir="ltr" className="flex flex-col items-center gap-1.5" aria-hidden="true">
+    {ROWS.map((row) => (
+      <div key={row} className="flex gap-1.5" style={{ marginInlineStart: row === 'home' ? '1.5rem' : 0 }}>
+        {row === 'bottom' && <ShiftKey side="ShiftLeft" active={target?.shift === 'ShiftLeft'} />}
+        {layout.keys
+          .filter((k) => k.row === row)
+          .map((k) => (
+            <Key key={k.code} k={k} active={target?.key.code === k.code} held={hold === k.code} />
+          ))}
+        {row === 'bottom' && <ShiftKey side="ShiftRight" active={target?.shift === 'ShiftRight'} />}
+      </div>
+    ))}
+  </div>
+);

@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+/* "serika dark"-style tokens (docs/product-spec.md §Themes). */
+@theme {
+  --color-bg: #323437;
+  --color-main: #e2b714;
+  --color-sub: #646669;
+  --color-sub-alt: #2c2e31;
+  --color-text: #d1d0c5;
+  --color-error: #ca4754;
+  --color-error-extra: #7e2a33;
+  --font-mono: 'Roboto Mono', ui-monospace, monospace;
+  --font-arabic: 'Vazirmatn', 'Roboto Mono', sans-serif;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+}
+
+[lang='ar'] {
+  font-family: var(--font-arabic);
+}
+
+/* Spans carry colour only (no margin, padding or transform) so Arabic letters keep joining. */
+.ch-pending { color: var(--color-sub); }
+.ch-correct { color: var(--color-text); }
+.ch-corrected { color: var(--color-main); }
+.ch-wrong { color: var(--color-error); text-decoration: underline; text-decoration-color: var(--color-error-extra); }
+.ch-current {
+  color: var(--color-sub);
+  text-decoration: underline 3px var(--color-main);
+  text-underline-offset: 0.35em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in { animation: fade-in 150ms ease-out; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

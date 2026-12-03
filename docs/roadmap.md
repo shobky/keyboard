@@ -9,7 +9,9 @@ Each milestone ends with something playable and tested. **Status:** M0 (research
 - Content pipeline: outlines → generated courses (Arabic 231 lessons, English 249) + validator + tests.
 - **Open item:** live TypingClub walkthrough through the user's own browser ([research §5](research.md#5-todo-live-typingclub-walkthrough)).
 
-## M1: scaffold, engine, RTL spike
+## M1: scaffold, engine, RTL spike (in progress)
+
+**Done:** Vite + React + TS strict + Tailwind v4 + Vitest, CI workflow, pure engine (`reduce`, `stats`, `computeStars`) with tests for Arabic code points, the `لا` key, block-on-error and backspace; native + emulated input adapter with wrong-layout detection; course map and lesson player for every lesson (on-screen keyboard with finger colours, results with stars). Letter joining checked by screenshot in Chrome with per-letter colour spans. **Left:** Playwright screenshot tests, ESLint + Prettier, the hot-path ref/direct-DOM optimisation (React re-renders per keystroke for now), and the Windows/macOS layout-pair check.
 
 - `app/`: Vite + React + TS strict + Tailwind + Vitest + Playwright; ESLint + Prettier; CI.
 - `engine/`: `reduce`, `stats`, key-input adapters (native + emulated layout), full unit tests (Arabic code points, `لا`, block-on-error, backspace).

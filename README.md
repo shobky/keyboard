@@ -2,7 +2,18 @@
 
 A desktop-first **PWA to learn and practise touch typing, Arabic first, then English**: the guided, lesson-by-lesson course of TypingClub with the minimal, fast, themeable feel of MonkeyType. No videos, only hands-on practice.
 
-> **Status: phase 0, research · plan · content.** The app itself starts in milestone M1. This repository currently contains the research, the product and architecture plan, and the complete lesson content for both languages.
+> **Status: M1, scaffold + typing engine.** Every lesson of both courses is playable in the browser (native or emulated layout, stars on the results screen). Progress is not saved yet; that comes in M2.
+
+## Run it
+
+```bash
+npm run app:install   # once: installs app/ dependencies
+npm run dev           # http://localhost:5173
+npm test              # content tests + app unit tests
+npm run build         # typecheck + production build in app/dist
+```
+
+No Arabic keyboard? Click **emulate layout** (or the banner that appears when you type Latin letters into an Arabic lesson) and type on the physical keys shown on the on-screen keyboard.
 
 ## What's here
 
@@ -17,6 +28,7 @@ A desktop-first **PWA to learn and practise touch typing, Arabic first, then Eng
 | `content/words/`, `content/texts/` | Original word lists, sentences, patterns, tricky words, passages |
 | `content/courses/` | **Generated** courses: `ar.json` (231 lessons), `en.json` (249) |
 | `scripts/` | Pure, tested content pipeline: outlines → courses, plus a validator |
+| `app/` | Vite + React + TS app: `src/engine` (pure typing engine), `src/input` (keyboard adapter), `src/features` (course map, lesson player) |
 
 ## The course in one minute
 

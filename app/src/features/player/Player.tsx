@@ -1,0 +1,56 @@
+import { cursorOf, isFinished, stats } from '../../engine';
+import type { Course, Layout, Lesson } from '../../content/types';
+import { useSettings } from '../../settings/store';
+import { keyFor } from './keyGuide';
+import { OnScreenKeyboard } from './OnScreenKeyboard';
+import { Results } from './Results';
+import { TypingText } from './TypingText';
+import { useTyping } from './useTyping';
+import { WrongLayoutBanner } from './WrongLayoutBanner';
+
+type Props = {
+  readonly course: Course;
+  readonly layout: Layout;
+  readonly lesson: Lesson;
+  readonly text: string;
+  readonly onNext: () => void;
+  readonly onRetry: () => void;
+  readonly onMap: () => void;
+};
+
+export const Player = ({ course, layout, lesson, text, onNext, onRetry, onMap }: Props) => {
+  const settings = useSettings();
+  const { state, wrongLayout } = useTyping(text, layout, settings);
+  const live = stats(state, performance.now());
+  const done = isFinished(state);
+  const cursor = cursorOf(state);
+
+  return (
+    <div className="flex flex-col gap-10">
+      <div className="flex gap-6 text-xl text-main" aria-hidden={!state.startedAt}>
+        <span>{live.wpm.toFixed(0)} wpm</span>
+        <span>{live.accuracy.toFixed(0)}%</span>
+        <span className="text-sub">
+          {cursor}/{state.expected.length}
+        </span>
+      </div>
+      {wrongLayout && <WrongLayoutBanner onEmulate={() => settings.set({ layoutMode: 'emulated' })} />}
+      <TypingText state={state} rtl={course.rtl} lang={course.language} />
+      {done ? (
+        <Results
+          stats={live}
+          targets={lesson.scored ? lesson.targets : null}
+          errors={state.errors}
+          onNext={onNext}
+          onRetry={onRetry}
+          onMap={onMap}
+        />
+      ) : (
+        settings.showKeyboard && (
+          <OnScreenKeyboard layout={layout} target={keyFor(layout, state.expected[cursor])} hold={lesson.hold} />
+        )
+      )}
+      {!state.startedAt && <p className="text-center text-sm text-sub">Start typing to begin.</p>}
+    </div>
+  );
+};

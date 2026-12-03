@@ -2,12 +2,19 @@
   "name": "keyboard",
   "private": true,
   "type": "module",
-  "description": "Arabic + English touch-typing PWA: content pipeline (app scaffold comes in M1)",
-  "engines": { "node": ">=20" },
+  "description": "Arabic + English touch-typing PWA: content pipeline (root) and the Vite app (app/)",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "content:build": "node scripts/build-course.mjs",
     "content:validate": "node scripts/validate-content.mjs",
     "content:test": "node --test \"scripts/**/*.test.mjs\"",
-    "content": "npm run content:build && npm run content:validate && npm run content:test"
+    "content": "npm run content:build && npm run content:validate && npm run content:test",
+    "app:install": "npm --prefix app ci",
+    "dev": "npm --prefix app run dev",
+    "test": "npm run content:test && npm --prefix app test",
+    "typecheck": "npm --prefix app run typecheck",
+    "build": "npm --prefix app run build"
   }
 }
