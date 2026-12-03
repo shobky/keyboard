@@ -1,5 +1,6 @@
 import type { Finger, Layout, LayoutKey } from '../../content/types';
 import type { KeyTarget } from './keyGuide';
+import type { MissFeedback } from './missFeedback';
 
 const ROWS = ['number', 'top', 'home', 'bottom', 'space'] as const;
 
@@ -19,8 +20,7 @@ type Props = {
   readonly layout: Layout;
   readonly target: KeyTarget | null;
   readonly hold?: string;
-  /** Error count; a change remounts the expected key so its shake replays. */
-  readonly missTick: number;
+  readonly miss: MissFeedback;
 };
 
 const Key = ({ k, active, held, shake }: { k: LayoutKey; active: boolean; held: boolean; shake: boolean }) => (
@@ -48,7 +48,7 @@ const ShiftKey = ({ side, active }: { side: string; active: boolean }) => (
 );
 
 /** The layout drawn in physical (left-to-right) order, highlighting the next key and its Shift. */
-export const OnScreenKeyboard = ({ layout, target, hold, missTick }: Props) => (
+export const OnScreenKeyboard = ({ layout, target, hold, miss }: Props) => (
   <div dir="ltr" className="flex flex-col items-center gap-1.5" aria-hidden="true">
     {ROWS.map((row) => (
       <div key={row} className="flex gap-1.5" style={{ marginInlineStart: row === 'home' ? '1.5rem' : 0 }}>
@@ -59,11 +59,11 @@ export const OnScreenKeyboard = ({ layout, target, hold, missTick }: Props) => (
             const active = target?.key.code === k.code;
             return (
               <Key
-                key={active ? `${k.code}:${missTick}` : k.code}
+                key={active ? `${k.code}:${miss.tick}` : k.code}
                 k={k}
                 active={active}
                 held={hold === k.code}
-                shake={active && missTick > 0}
+                shake={active && miss.shaking}
               />
             );
           })}

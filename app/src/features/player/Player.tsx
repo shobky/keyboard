@@ -5,6 +5,7 @@ import { useSettings } from '../../settings/store';
 import { useT } from '../../i18n/useT';
 import { resultAnnouncement } from './announce';
 import { keyForText } from './keyGuide';
+import { missFeedback } from './missFeedback';
 import { OnScreenKeyboard } from './OnScreenKeyboard';
 import { Results } from './Results';
 import { TypingText } from './TypingText';
@@ -72,7 +73,7 @@ export const Player = ({ course, layout, lesson, text, onNext, onRetry, onMap }:
             layout={layout}
             target={keyForText(layout, state.expected.slice(cursor, cursor + 3), lesson)}
             hold={lesson.hold}
-            missTick={state.keystrokes.filter((k) => !k.ok).length}
+            miss={missFeedback(state)}
           />
         )
       )}

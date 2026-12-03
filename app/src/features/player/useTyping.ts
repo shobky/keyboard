@@ -3,7 +3,7 @@ import { keySoundFor } from '../../audio/events';
 import { unlockAudio, playTones } from '../../audio/player';
 import { clickTones, errorTones, VOLUME } from '../../audio/recipes';
 import { createState, cursorOf, isFinished, reduce, type EngineState } from '../../engine';
-import { looksLikeWrongLayout, toInput } from '../../input/adapter';
+import { isRepeatedTypingKey, looksLikeWrongLayout, toInput } from '../../input/adapter';
 import { lessonKeyAction } from '../../input/lessonKeys';
 import { applyShiftRule } from '../../input/shiftRule';
 import type { Layout, Lesson } from '../../content/types';
@@ -50,7 +50,10 @@ export const useTyping = (
         return;
       }
       const raw = toInput(e, layoutMode, layout, performance.now());
-      if (!raw) return;
+      if (!raw) {
+        if (isRepeatedTypingKey(e)) e.preventDefault();
+        return;
+      }
       e.preventDefault();
       const cursor = cursorOf(current);
       const target = strictShift ? keyForText(layout, current.expected.slice(cursor, cursor + 3), unlocked) : null;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import ar101 from '@content/layouts/ar-101.json';
 import type { Layout } from '../content/types';
-import { looksLikeWrongLayout, toInput, type KeyLike } from './adapter';
+import { isRepeatedTypingKey, looksLikeWrongLayout, toInput, type KeyLike } from './adapter';
 
 const layout = ar101 as Layout;
 const ev = (key: string, code: string, mods: Partial<KeyLike> = {}): KeyLike => ({
@@ -78,5 +78,18 @@ describe('toInput (auto-repeat)', () => {
     expect(toInput(ev('Backspace', 'Backspace', { repeat: true }), 'native', layout, 0)).toMatchObject({
       type: 'backspace',
     });
+  });
+});
+
+describe('isRepeatedTypingKey', () => {
+  it('flags a held Space or letter', () => {
+    expect(isRepeatedTypingKey(ev(' ', 'Space', { repeat: true }))).toBe(true);
+    expect(isRepeatedTypingKey(ev('ب', 'KeyF', { repeat: true }))).toBe(true);
+  });
+
+  it('ignores first presses, named keys and shortcuts', () => {
+    expect(isRepeatedTypingKey(ev(' ', 'Space'))).toBe(false);
+    expect(isRepeatedTypingKey(ev('ArrowDown', 'ArrowDown', { repeat: true }))).toBe(false);
+    expect(isRepeatedTypingKey(ev('c', 'KeyC', { repeat: true, ctrlKey: true }))).toBe(false);
   });
 });

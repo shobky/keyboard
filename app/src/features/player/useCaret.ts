@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useState, type RefObject } from 'react';
-import { caretPos, shouldGlide, type CaretPos } from './caret';
+import { caretPos, charIsRtl, shouldGlide, type CaretPos } from './caret';
 
 export type CaretState = { readonly pos: CaretPos | null; readonly glide: boolean; readonly idle: boolean };
 
@@ -11,10 +11,12 @@ const measure = (container: HTMLElement, cursor: number, finished: boolean, rtl:
   const current = finished ? null : span(cursor);
   // A space at a line wrap can collapse to zero height; then sit after the previous letter instead.
   if (current && current.getBoundingClientRect().height > 0) {
-    return caretPos(current.getBoundingClientRect(), box, rtl, false);
+    return caretPos(current.getBoundingClientRect(), box, charIsRtl(current.textContent ?? '', rtl), false);
   }
   const previous = span(cursor - 1);
-  return previous ? caretPos(previous.getBoundingClientRect(), box, rtl, true) : null;
+  return previous
+    ? caretPos(previous.getBoundingClientRect(), box, charIsRtl(previous.textContent ?? '', rtl), true)
+    : null;
 };
 
 /** Where the caret goes for this cursor, re-measured on resize and once web fonts load. */

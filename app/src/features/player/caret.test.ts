@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { caretPos, shouldGlide } from './caret';
+import { caretPos, charIsRtl, shouldGlide } from './caret';
 
 const container = { left: 100, top: 50, width: 800, height: 200 };
 const letter = { left: 140, top: 60, width: 20, height: 40 };
@@ -35,5 +35,22 @@ describe('shouldGlide', () => {
 
   it('jumps on the first placement', () => {
     expect(shouldGlide(null, pos)).toBe(false);
+  });
+});
+
+describe('charIsRtl', () => {
+  it('runs Arabic letters right to left', () => {
+    expect(charIsRtl('ب', false)).toBe(true);
+  });
+
+  it('runs digits and Latin letters left to right, even in an RTL course', () => {
+    expect(charIsRtl('7', true)).toBe(false);
+    expect(charIsRtl('٧', true)).toBe(false);
+    expect(charIsRtl('a', true)).toBe(false);
+  });
+
+  it('lets spaces and punctuation follow the course', () => {
+    expect(charIsRtl(' ', true)).toBe(true);
+    expect(charIsRtl('.', false)).toBe(false);
   });
 });

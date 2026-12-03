@@ -12,6 +12,16 @@ export const caretPos = (letter: Box, container: Box, rtl: boolean, after: boole
   return { x: (after ? endEdge : startEdge) - container.left, y: letter.top - container.top, height: letter.height };
 };
 
+/**
+ * The direction a letter renders in. Digits and Latin letters run left to right even inside RTL text,
+ * so the caret must use the letter's own direction, not the course's. Spaces and punctuation follow the course.
+ */
+export const charIsRtl = (ch: string, courseRtl: boolean): boolean => {
+  if (/\p{Script=Arabic}/u.test(ch) && !/\p{Nd}/u.test(ch)) return true;
+  if (/[\p{Script=Latin}\p{Nd}]/u.test(ch)) return false;
+  return courseRtl;
+};
+
 /** Glide only along a line; jump when the caret changes line. */
 export const shouldGlide = (prev: CaretPos | null, next: CaretPos): boolean =>
   prev !== null && Math.abs(prev.y - next.y) < 1;

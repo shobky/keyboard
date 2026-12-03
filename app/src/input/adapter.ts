@@ -34,6 +34,13 @@ const fromKey = (e: KeyLike, layout: Layout): string | null => {
   return NAMED_KEY.test(e.key) ? null : e.key;
 };
 
+/**
+ * An auto-repeat of a key that types (a printable key or Space). The engine ignores it, but its browser
+ * default must still be cancelled, or a held Space scrolls the page away from the lesson.
+ */
+export const isRepeatedTypingKey = (e: KeyLike): boolean =>
+  e.repeat && !isShortcut(e) && (e.code === 'Space' || !NAMED_KEY.test(e.key));
+
 /** Convert a keyboard event into an engine input, or null if it should be ignored. */
 export const toInput = (e: KeyLike, mode: LayoutMode, layout: Layout, t: number): KeyInput | null => {
   if (isShortcut(e)) return null;
