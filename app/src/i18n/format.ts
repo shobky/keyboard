@@ -23,8 +23,8 @@ export const formatParts = (template: string, params: Readonly<Record<string, un
 export const format = (template: string, params: Params = {}): string =>
   template.replace(PLACEHOLDER, (whole, name: string) => (name in params ? String(params[name]) : whole));
 
-/** The browser's preferred language picks Arabic when it is Arabic; anything else is English. */
+/** Arabic if any of the browser's languages is Arabic; anything else is English. */
 export const detectLocale = (languages: readonly string[]): Locale =>
-  languages[0]?.toLowerCase().startsWith('ar') ? 'ar' : 'en';
+  languages.some((tag) => tag.toLowerCase().startsWith('ar')) ? 'ar' : 'en';
 
 export const dirOf = (locale: Locale): 'rtl' | 'ltr' => (locale === 'ar' ? 'rtl' : 'ltr');

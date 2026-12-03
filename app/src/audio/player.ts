@@ -30,9 +30,10 @@ export const unlockAudio = (): void => {
 
 const source = (context: AudioContext, tone: Tone): AudioScheduledSourceNode => {
   if (tone.kind === 'osc') {
+    const { wave = 'sine', freq = 440 } = tone;
     const osc = context.createOscillator();
-    osc.type = tone.wave ?? 'sine';
-    osc.frequency.value = tone.freq ?? 440;
+    osc.type = wave;
+    osc.frequency.value = freq;
     return osc;
   }
   const node = context.createBufferSource();
