@@ -1,6 +1,7 @@
-import { cursorOf, isFinished, stats } from '../../engine';
+import { computeStars, cursorOf, isFinished, stats } from '../../engine';
 import type { Course, Layout, Lesson } from '../../content/types';
 import { useSettings } from '../../settings/store';
+import { resultAnnouncement } from './announce';
 import { keyForText } from './keyGuide';
 import { OnScreenKeyboard } from './OnScreenKeyboard';
 import { Results } from './Results';
@@ -25,6 +26,10 @@ export const Player = ({ course, layout, lesson, text, onNext, onRetry, onMap }:
   const live = stats(state, performance.now());
   const done = isFinished(state);
   const cursor = cursorOf(state);
+  const announcement = resultAnnouncement(
+    live,
+    lesson.scored && lesson.targets ? computeStars(live, lesson.targets) : null,
+  );
 
   return (
     <div className="flex flex-col gap-10">
@@ -42,6 +47,7 @@ export const Player = ({ course, layout, lesson, text, onNext, onRetry, onMap }:
           stats={live}
           targets={lesson.scored ? lesson.targets : null}
           errors={state.errors}
+          lang={course.language}
           onNext={onNext}
           onRetry={onRetry}
           onMap={onMap}
@@ -56,6 +62,9 @@ export const Player = ({ course, layout, lesson, text, onNext, onRetry, onMap }:
         )
       )}
       {!state.startedAt && <p className="text-center text-sm text-sub">Start typing to begin.</p>}
+      <output aria-live="polite" className="sr-only">
+        {done ? announcement : ''}
+      </output>
     </div>
   );
 };

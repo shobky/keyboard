@@ -28,6 +28,8 @@ export const TypingText = ({ state, rtl, lang }: Props) => (
     dir={rtl ? 'rtl' : 'ltr'}
     lang={lang}
     className={`select-none leading-[1.9] ${rtl ? 'text-4xl' : 'text-3xl'}`}
+    // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- no native element groups non-form text; group makes the label count
+    role="group"
     aria-label="Lesson text"
   >
     {tokenize(state.expected).map((token) =>

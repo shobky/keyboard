@@ -31,15 +31,16 @@ const CourseMapFor = ({ courseId }: { courseId: 'ar' | 'en' }) => {
   const { course } = data;
   return (
     <section className="fade-in">
+      <title>{`${course.title.en} · keyboard`}</title>
       <h1 lang={course.language} className="mb-8 text-3xl text-main">
         {course.title[course.language]}
       </h1>
       {course.sections.map((section) => (
         <div key={section.id} className="mb-8">
           <h2 className="mb-3 text-lg text-text">
-            {section.title.en}{' '}
-            <span lang="ar" className="text-sub">
-              · {section.title.ar}
+            <bdi>{section.title.en}</bdi>{' '}
+            <span className="text-sub">
+              · <bdi lang="ar">{section.title.ar}</bdi>
             </span>
           </h2>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6">

@@ -31,8 +31,9 @@ const LessonFor = ({ courseId, lessonId }: { courseId: CourseId; lessonId: strin
 
   return (
     <section className="fade-in">
+      <title>{`${lesson.n}. ${lesson.title.en} · keyboard`}</title>
       <div className="mb-6 flex items-baseline justify-between gap-4 text-sm text-sub">
-        <Link to={mapUrl} className="hover:text-text">
+        <Link to={mapUrl} className="hover:text-text focus-visible:outline-2 focus-visible:outline-main">
           ← {sectionOf(course, lesson.id)?.title.en}
         </Link>
         <span>
@@ -40,9 +41,9 @@ const LessonFor = ({ courseId, lessonId }: { courseId: CourseId; lessonId: strin
         </span>
       </div>
       <h1 className="mb-2 text-2xl text-text">
-        {lesson.title.en}{' '}
-        <span lang="ar" className="text-sub">
-          · {lesson.title.ar}
+        <bdi>{lesson.title.en}</bdi>{' '}
+        <span className="text-sub">
+          · <bdi lang="ar">{lesson.title.ar}</bdi>
         </span>
       </h1>
       <LessonIntro lesson={lesson} layout={layout} />

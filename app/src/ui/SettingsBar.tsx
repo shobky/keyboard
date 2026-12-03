@@ -8,7 +8,8 @@ const TOGGLES: readonly Toggle[] = [
   { key: 'showKeyboard', label: 'keyboard' },
 ];
 
-const pill = (on: boolean) => `rounded px-2 py-1 ${on ? 'text-main' : 'text-sub hover:text-text'}`;
+const pill = (on: boolean) =>
+  `rounded px-2 py-1 focus-visible:outline-2 focus-visible:outline-main ${on ? 'text-main' : 'text-sub hover:text-text'}`;
 
 /** Settings are buttons, so they must not keep focus: Space would re-press them while typing. */
 const blurAfter = (fn: () => void) => (e: React.MouseEvent<HTMLButtonElement>) => {

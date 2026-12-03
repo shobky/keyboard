@@ -13,7 +13,7 @@ export const LessonIntro = ({ lesson, layout }: { lesson: Lesson; layout: Layout
           t && (
             <p key={t.key.code + (t.shift ?? '')}>
               Use your <span className="text-text">{fingerName(t.key.finger)}</span> for{' '}
-              <span lang="ar" className="text-xl text-main">
+              <span lang={layout.language} className="text-xl text-main">
                 {t.shift ? t.key.shift : t.key.base}
               </span>
               {t.shift && <> and the {t.shift === 'ShiftLeft' ? 'left' : 'right'} Shift</>}.
@@ -23,7 +23,7 @@ export const LessonIntro = ({ lesson, layout }: { lesson: Lesson; layout: Layout
       {hold && (
         <p>
           Keep your <span className="text-text">{fingerName(hold.finger)}</span> resting on{' '}
-          <span lang="ar" className="text-main">
+          <span lang={layout.language} className="text-main">
             {hold.base}
           </span>{' '}
           ({hold.code.replace('Key', '')}) the whole lesson.
