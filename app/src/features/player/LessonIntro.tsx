@@ -9,7 +9,7 @@ export const LessonIntro = ({ lesson, layout }: { lesson: Lesson; layout: Layout
   const hold = lesson.hold ? layout.keys.find((k) => k.code === lesson.hold) : undefined;
   if (targets.length === 0 && !hold) return null;
   return (
-    <div className="mb-8 flex flex-col gap-1 text-sm text-sub">
+    <div className="mb-4 flex flex-col gap-1 text-sm text-sub">
       {targets.map(
         (target) =>
           target && (

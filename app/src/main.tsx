@@ -6,6 +6,7 @@ import '@fontsource/roboto-mono/400.css';
 import './index.css';
 import { App } from './App';
 import { applyLocale } from './i18n/applyLocale';
+import { useProgress } from './progress/store';
 import { useSettings } from './settings/store';
 import { applyTheme } from './theme/applyTheme';
 import { themeById } from './theme/themes';
@@ -16,6 +17,11 @@ applyLocale(useSettings.getState().uiLanguage);
 useSettings.subscribe((s, prev) => {
   if (s.theme !== prev.theme) applyTheme(themeById(s.theme));
   if (s.uiLanguage !== prev.uiLanguage) applyLocale(s.uiLanguage);
+});
+
+// Another tab saved progress: reload it, so this tab's next save does not overwrite that one.
+window.addEventListener('storage', (e) => {
+  if (e.key === 'keyboard.progress') void useProgress.persist.rehydrate();
 });
 
 const root = document.getElementById('root');

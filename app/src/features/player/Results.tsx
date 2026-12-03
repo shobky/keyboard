@@ -17,6 +17,8 @@ type Props = {
   readonly onMap: () => void;
 };
 
+const BUTTON_FOCUS = 'focus-visible:outline-2 focus-visible:outline-main focus-visible:outline-offset-2';
+
 const Stars = ({ n, label }: { n: number; label: string }) => (
   <div className="text-4xl tracking-widest">
     <span className="sr-only">{label}</span>
@@ -66,9 +68,11 @@ const useChime = (stars: number, passed: boolean, volume: number) => {
 };
 
 export const Results = ({ stats, targets, errors, lang, volume, onNext, onRetry, onMap }: Props) => {
-  useResultKeys({ onNext, onRetry, onMap });
-  const { t } = useT();
   const grade = targets ? computeStars(stats, targets) : null;
+  const passed = grade?.passed ?? true;
+  // The next lesson unlocks only on a pass, so until then Enter (the one clear next action) retries.
+  useResultKeys({ onNext: passed ? onNext : onRetry, onRetry, onMap });
+  const { t } = useT();
   useChime(grade?.stars ?? 1, grade?.passed ?? true, volume);
   const missed = Object.entries(errors).sort((a, b) => b[1] - a[1]);
   return (
@@ -79,7 +83,7 @@ export const Results = ({ stats, targets, errors, lang, volume, onNext, onRetry,
       ) : (
         <div className="text-4xl text-main">{t('results.done')}</div>
       )}
-      {grade && !grade.passed && <p className="text-error">{t('results.notPassed')}</p>}
+      {!passed && <p className="text-error">{t('results.notPassed')}</p>}
       {grade?.platinum && <p className="text-main">{t('results.platinum')}</p>}
       <div className="flex gap-12">
         <Metric
@@ -107,23 +111,17 @@ export const Results = ({ stats, targets, errors, lang, volume, onNext, onRetry,
       <div className="flex gap-3 text-sm">
         <button
           type="button"
-          onClick={onNext}
-          className="rounded bg-main px-4 py-2 text-bg focus-visible:outline-2 focus-visible:outline-main focus-visible:outline-offset-2"
+          onClick={passed ? onNext : onRetry}
+          className={`rounded bg-main px-4 py-2 text-bg ${BUTTON_FOCUS}`}
         >
-          {t('results.next')}
+          {t(passed ? 'results.next' : 'results.retryEnter')}
         </button>
-        <button
-          type="button"
-          onClick={onRetry}
-          className="rounded bg-sub-alt px-4 py-2 focus-visible:outline-2 focus-visible:outline-main focus-visible:outline-offset-2"
-        >
-          {t('results.retry')}
-        </button>
-        <button
-          type="button"
-          onClick={onMap}
-          className="rounded bg-sub-alt px-4 py-2 focus-visible:outline-2 focus-visible:outline-main focus-visible:outline-offset-2"
-        >
+        {passed && (
+          <button type="button" onClick={onRetry} className={`rounded bg-sub-alt px-4 py-2 ${BUTTON_FOCUS}`}>
+            {t('results.retry')}
+          </button>
+        )}
+        <button type="button" onClick={onMap} className={`rounded bg-sub-alt px-4 py-2 ${BUTTON_FOCUS}`}>
           {t('results.map')}
         </button>
       </div>

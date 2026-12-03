@@ -6,9 +6,11 @@ import { useT } from '../../i18n/useT';
 import { resultAnnouncement } from './announce';
 import { keyForText } from './keyGuide';
 import { missFeedback } from './missFeedback';
+import { NextKeyHint } from './NextKeyHint';
 import { OnScreenKeyboard } from './OnScreenKeyboard';
 import { Results } from './Results';
 import { TypingText } from './TypingText';
+import { useRecordAttempt } from './useRecordAttempt';
 import { useTyping } from './useTyping';
 import { WrongLayoutBanner } from './WrongLayoutBanner';
 
@@ -30,14 +32,13 @@ export const Player = ({ course, layout, lesson, text, onNext, onRetry, onMap }:
   const live = stats(state, performance.now());
   const done = isFinished(state);
   const cursor = cursorOf(state);
-  const announcement = resultAnnouncement(
-    live,
-    lesson.scored && lesson.targets ? computeStars(live, lesson.targets) : null,
-    t,
-  );
+  const grade = lesson.scored && lesson.targets ? computeStars(live, lesson.targets) : null;
+  const announcement = resultAnnouncement(live, grade, t);
+  useRecordAttempt(course.id, lesson.id, state.finishedAt, live, grade);
+  const target = done ? null : keyForText(layout, state.expected.slice(cursor, cursor + 3), lesson);
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-4">
       <div className="flex gap-6 text-xl text-main" aria-hidden={!state.startedAt}>
         {settings.liveStats && (
           <>
@@ -69,12 +70,16 @@ export const Player = ({ course, layout, lesson, text, onNext, onRetry, onMap }:
         />
       ) : (
         settings.showKeyboard && (
-          <OnScreenKeyboard
-            layout={layout}
-            target={keyForText(layout, state.expected.slice(cursor, cursor + 3), lesson)}
-            hold={lesson.hold}
-            miss={missFeedback(state)}
-          />
+          <div className="flex flex-col gap-3">
+            <NextKeyHint target={target} language={layout.language} />
+            <OnScreenKeyboard
+              layout={layout}
+              target={target}
+              hold={lesson.hold}
+              miss={missFeedback(state)}
+              showHands={settings.showHands}
+            />
+          </div>
         )
       )}
       {!state.startedAt && <p className="text-center text-sm text-sub">{t('lesson.start')}</p>}

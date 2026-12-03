@@ -21,8 +21,8 @@ Each milestone ends with something playable and tested. **Status:** M0 (research
 ## M2: course player
 
 - Typed loaders for `content/courses/*.json`; course map with lock/unlock and stars.
-- Lesson player: text, on-screen keyboard with finger colours, hand guide, intro cards, results screen with `computeStars` (port of `scripts/lib/stars.mjs`), Enter / Tab shortcuts.
-- Progress in IndexedDB (Dexie).
+- Lesson player: text, on-screen keyboard with finger colours, hand guide (done: SVG hands whose active finger reaches the next key), intro cards, results screen with `computeStars` (port of `scripts/lib/stars.mjs`), Enter / Tab shortcuts.
+- Progress saved in the browser (done: versioned `localStorage` store with stars, best scores, unlocks and Continue; IndexedDB/Dexie when attempts and key stats need it).
 - *Done when:* a learner can play Arabic home-row lessons 1 → N, earn stars, unlock the next lesson, and reload without losing progress.
 
 ## M3: delight and consistency

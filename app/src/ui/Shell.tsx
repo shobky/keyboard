@@ -18,7 +18,7 @@ export const Shell = () => {
     <div className="mx-auto flex min-h-screen max-w-5xl flex-col px-6 py-6">
       <header
         onFocus={wake}
-        className={`mb-10 flex items-center justify-between gap-4 motion-safe:transition-opacity motion-safe:duration-300 ${
+        className={`mb-6 flex items-center justify-between gap-4 motion-safe:transition-opacity motion-safe:duration-300 ${
           typing ? 'pointer-events-none opacity-0' : ''
         }`}
       >

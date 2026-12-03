@@ -3,8 +3,10 @@ import { ar } from './messages.ar';
 import { en, type MessageKey } from './messages.en';
 import { translator } from './translate';
 
-// Same in both languages on purpose: the brand, and language names shown in their own language.
-const SAME_IN_BOTH: readonly MessageKey[] = ['brand', 'language.en', 'language.ar'];
+// Same in both languages on purpose: the brand, language names shown in their own language, and key-cap
+// names, which match what is printed on Arabic keyboards too.
+const SAME_IN_BOTH: readonly MessageKey[] = ['brand', 'language.en', 'language.ar', 'map.enter'];
+const sameInBoth = (key: MessageKey): boolean => SAME_IN_BOTH.includes(key) || key.startsWith('keycap.');
 
 const placeholders = (s: string): string[] => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1] ?? '').sort();
 
@@ -18,7 +20,7 @@ describe('messages', () => {
   it('translates every message', () => {
     for (const key of keys) {
       expect(ar[key].trim(), key).not.toBe('');
-      if (!SAME_IN_BOTH.includes(key)) expect(ar[key], key).not.toBe(en[key]);
+      if (!sameInBoth(key)) expect(ar[key], key).not.toBe(en[key]);
     }
   });
 
