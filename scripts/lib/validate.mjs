@@ -3,7 +3,19 @@ import { chars, indexLayout, isLetter, isLigatureKey } from './layout.mjs';
 import { allowedChars } from './pool.mjs';
 
 const LIMITS = { scoredMin: 20, scoredMax: 700, introMin: 8, minDistinctWords: 4 };
-const TYPES = new Set(['intro', 'practice', 'words', 'review', 'anchor', 'travel', 'sentences', 'patterns', 'tricky', 'passage', 'dynamic']);
+const TYPES = new Set([
+  'intro',
+  'practice',
+  'words',
+  'review',
+  'anchor',
+  'travel',
+  'sentences',
+  'patterns',
+  'tricky',
+  'passage',
+  'dynamic',
+]);
 
 const lessonErrors = (layoutIdx, lesson) => {
   const errs = [];
@@ -26,13 +38,16 @@ const lessonErrors = (layoutIdx, lesson) => {
 
   if (/\s{2,}|^\s|\s$/.test(text)) at('text has leading/trailing/double whitespace');
   const min = lesson.scored ? LIMITS.scoredMin : LIMITS.introMin;
-  if (chars(text).length < min || chars(text).length > LIMITS.scoredMax) at(`text length ${chars(text).length} outside ${min}..${LIMITS.scoredMax}`);
+  if (chars(text).length < min || chars(text).length > LIMITS.scoredMax)
+    at(`text length ${chars(text).length} outside ${min}..${LIMITS.scoredMax}`);
 
-  if (lesson.type === 'words' && new Set(text.split(' ')).size < LIMITS.minDistinctWords) at('word lesson has too few distinct words');
+  if (lesson.type === 'words' && new Set(text.split(' ')).size < LIMITS.minDistinctWords)
+    at('word lesson has too few distinct words');
 
   if (lesson.scored) {
     const t = lesson.targets;
-    if (!t || t.minAcc < 50 || t.minAcc > 100 || t.minWpm < 1 || t.goalWpm < t.minWpm) at(`bad targets ${JSON.stringify(t)}`);
+    if (!t || t.minAcc < 50 || t.minAcc > 100 || t.minWpm < 1 || t.goalWpm < t.minWpm)
+      at(`bad targets ${JSON.stringify(t)}`);
   } else if (lesson.targets !== null) at('unscored lesson must have targets: null');
   return errs;
 };
@@ -45,7 +60,9 @@ const courseErrors = (course, layoutIdx) => {
   const lessons = course.sections.flatMap((s) => s.lessons);
   const ids = lessons.map((l) => l.id);
   if (new Set(ids).size !== ids.length) errs.push('duplicate lesson ids');
-  lessons.forEach((l, i) => { if (l.n !== i + 1) errs.push(`${l.id}: n=${l.n}, expected ${i + 1}`); });
+  lessons.forEach((l, i) => {
+    if (l.n !== i + 1) errs.push(`${l.id}: n=${l.n}, expected ${i + 1}`);
+  });
   if (course.lessonCount !== lessons.length) errs.push('lessonCount mismatch');
 
   const intro = introducedKeys(course);
@@ -53,7 +70,9 @@ const courseErrors = (course, layoutIdx) => {
   if (dupes.length) errs.push(`keys introduced more than once: ${[...new Set(dupes)].join(', ')}`);
 
   const baseIntroduced = new Set(intro.filter((k) => !k.startsWith('Shift+')));
-  const missing = layoutIdx.keys.filter((k) => isLetter(k.base.replace(/\s/g, '')) && !baseIntroduced.has(k.code)).map((k) => k.code);
+  const missing = layoutIdx.keys
+    .filter((k) => isLetter(k.base.replace(/\s/g, '')) && !baseIntroduced.has(k.code))
+    .map((k) => k.code);
   if (missing.length) errs.push(`letter keys never introduced: ${missing.join(', ')}`);
 
   // The unlock pool must only ever grow.
@@ -75,12 +94,18 @@ export const validateCourse = (course, layout) => {
 export const validateTexts = (layout, { words, texts }) => {
   const layoutIdx = layout.byCode ? layout : indexLayout(layout);
   const all = new Set([' ']);
-  layoutIdx.keys.forEach((k) => { chars(k.base).forEach((c) => all.add(c)); chars(k.shift).forEach((c) => all.add(c)); });
+  layoutIdx.keys.forEach((k) => {
+    chars(k.base).forEach((c) => all.add(c));
+    chars(k.shift).forEach((c) => all.add(c));
+  });
   const strings = [
     ...words.map((w) => ['word', w]),
     ...texts.sentences.map((s) => ['sentence', s]),
     ...texts.passages.map((p) => ['passage ' + p.id, p.text]),
-    ...texts.tricky.flatMap((t) => [...t.words.map((w) => [`tricky ${t.id} word`, w]), ...(t.sentences ?? []).map((s) => [`tricky ${t.id} sentence`, s])]),
+    ...texts.tricky.flatMap((t) => [
+      ...t.words.map((w) => [`tricky ${t.id} word`, w]),
+      ...(t.sentences ?? []).map((s) => [`tricky ${t.id} sentence`, s]),
+    ]),
   ];
   return strings.flatMap(([kind, s]) => {
     const bad = [...new Set(chars(s).filter((c) => !all.has(c)))];

@@ -4,8 +4,15 @@ import type { KeyTarget } from './keyGuide';
 const ROWS = ['number', 'top', 'home', 'bottom', 'space'] as const;
 
 const FINGER_COLOR: Record<Finger, string> = {
-  'L-pinky': '#c678dd', 'L-ring': '#61afef', 'L-middle': '#98c379', 'L-index': '#e5c07b',
-  'R-index': '#e5c07b', 'R-middle': '#98c379', 'R-ring': '#61afef', 'R-pinky': '#c678dd', thumb: '#646669',
+  'L-pinky': '#c678dd',
+  'L-ring': '#61afef',
+  'L-middle': '#98c379',
+  'L-index': '#e5c07b',
+  'R-index': '#e5c07b',
+  'R-middle': '#98c379',
+  'R-ring': '#61afef',
+  'R-pinky': '#c678dd',
+  thumb: '#646669',
 };
 
 type Props = { readonly layout: Layout; readonly target: KeyTarget | null; readonly hold?: string };

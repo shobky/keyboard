@@ -2,8 +2,12 @@
 import { buildKeysSection } from './sections/keys.mjs';
 import { buildShiftSection } from './sections/shift.mjs';
 import {
-  buildDynamicSection, buildPassagesSection, buildPatternsSection,
-  buildSentencesSection, buildTrickySection, buildWordsSection,
+  buildDynamicSection,
+  buildPassagesSection,
+  buildPatternsSection,
+  buildSentencesSection,
+  buildTrickySection,
+  buildWordsSection,
 } from './sections/text.mjs';
 import { emptyPool } from './pool.mjs';
 

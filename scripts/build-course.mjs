@@ -17,11 +17,13 @@ const loadInputs = (course) => ({
 });
 
 const summarize = (built, outline) =>
-  built.sections.map((s) => {
-    const want = outline.sections.find((o) => o.id === s.id)?.lessons;
-    const gap = want && want > s.lessons.length ? `  (requested ${want}: not enough typable content)` : '';
-    return `  ${s.id.padEnd(10)} ${String(s.lessons.length).padStart(3)} lessons${gap}`;
-  }).join('\n');
+  built.sections
+    .map((s) => {
+      const want = outline.sections.find((o) => o.id === s.id)?.lessons;
+      const gap = want && want > s.lessons.length ? `  (requested ${want}: not enough typable content)` : '';
+      return `  ${s.id.padEnd(10)} ${String(s.lessons.length).padStart(3)} lessons${gap}`;
+    })
+    .join('\n');
 
 const requested = process.argv.slice(2);
 const ids = requested.length ? requested : Object.keys(OUTLINES);

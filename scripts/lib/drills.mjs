@@ -6,8 +6,7 @@ import { chars } from './layout.mjs';
 export const introText = (glyph, groups = 8) => Array(groups).fill(glyph.repeat(3)).join(' ');
 
 /** Alternating intro for a shifted glyph: "A a A a ..." style, given the pair to alternate. */
-export const alternatingIntro = (first, second, pairs = 8) =>
-  Array(pairs).fill(`${first}${second}`).join(' ');
+export const alternatingIntro = (first, second, pairs = 8) => Array(pairs).fill(`${first}${second}`).join(' ');
 
 const MAX_TOKEN_TRIES = 50;
 
@@ -26,7 +25,10 @@ const buildToken = (rng, pool, weights, minLen, maxLen, forbidden) => {
  * `focus` characters get `focusWeight` times the weight of `rest` characters.
  * Every focus character is guaranteed to appear at least once.
  */
-export const drillText = (rng, { focus, rest = [], targetLength, minLen = 2, maxLen = 4, focusWeight = 4, forbidden = [] }) => {
+export const drillText = (
+  rng,
+  { focus, rest = [], targetLength, minLen = 2, maxLen = 4, focusWeight = 4, forbidden = [] },
+) => {
   const pool = [...focus, ...rest.filter((c) => !focus.includes(c))];
   const weights = pool.map((c) => (focus.includes(c) ? focusWeight : 1));
   const tokens = [];
@@ -44,7 +46,10 @@ export const drillText = (rng, { focus, rest = [], targetLength, minLen = 2, max
 export const wordsText = (rng, { words, focus = [], targetLength, maxWords = 40 }) => {
   const hasFocus = (w) => focus.some((f) => w.includes(f));
   const preferred = shuffle(rng, words.filter(hasFocus));
-  const others = shuffle(rng, words.filter((w) => !hasFocus(w)));
+  const others = shuffle(
+    rng,
+    words.filter((w) => !hasFocus(w)),
+  );
   const ordered = focus.length ? [...preferred, ...others] : others;
   const picked = [];
   let length = 0;
@@ -72,6 +77,8 @@ export const patternDrill = (rng, { patterns, letters, targetLength }) => {
 
 /** Interleave tricky words so confusable pairs alternate: a b a b ... */
 export const trickyText = ({ words, sentences = [], repeats = 2 }) => {
-  const drilled = Array.from({ length: repeats }, () => words).flat().join(' ');
+  const drilled = Array.from({ length: repeats }, () => words)
+    .flat()
+    .join(' ');
   return [drilled, ...sentences].join(' ');
 };

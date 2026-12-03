@@ -27,10 +27,20 @@ body,
 }
 
 /* Spans carry colour only (no margin, padding or transform) so Arabic letters keep joining. */
-.ch-pending { color: var(--color-sub); }
-.ch-correct { color: var(--color-text); }
-.ch-corrected { color: var(--color-main); }
-.ch-wrong { color: var(--color-error); text-decoration: underline; text-decoration-color: var(--color-error-extra); }
+.ch-pending {
+  color: var(--color-sub);
+}
+.ch-correct {
+  color: var(--color-text);
+}
+.ch-corrected {
+  color: var(--color-main);
+}
+.ch-wrong {
+  color: var(--color-error);
+  text-decoration: underline;
+  text-decoration-color: var(--color-error-extra);
+}
 .ch-current {
   color: var(--color-sub);
   text-decoration: underline 3px var(--color-main);
@@ -38,10 +48,16 @@ body,
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .fade-in { animation: fade-in 150ms ease-out; }
+  .fade-in {
+    animation: fade-in 150ms ease-out;
+  }
 }
 
 @keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }

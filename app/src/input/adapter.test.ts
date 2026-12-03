@@ -5,7 +5,13 @@ import { looksLikeWrongLayout, toInput, type KeyLike } from './adapter';
 
 const layout = ar101 as Layout;
 const ev = (key: string, code: string, mods: Partial<KeyLike> = {}): KeyLike => ({
-  key, code, shiftKey: false, ctrlKey: false, metaKey: false, altKey: false, ...mods,
+  key,
+  code,
+  shiftKey: false,
+  ctrlKey: false,
+  metaKey: false,
+  altKey: false,
+  ...mods,
 });
 
 describe('toInput (native)', () => {

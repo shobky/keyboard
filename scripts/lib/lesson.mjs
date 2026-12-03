@@ -8,7 +8,19 @@ export const rngFor = (ctx, sectionId, key) => createRng(hashSeed(`${ctx.course.
  * Build a lesson draft. `pool` is the unlock state *when the lesson is taken*.
  * Numbering / ids are assigned later by the assembler.
  */
-export const makeLesson = ({ key, type, title, text, pool, newKeys = [], scored = true, targets, hold, shift, meta }) => ({
+export const makeLesson = ({
+  key,
+  type,
+  title,
+  text,
+  pool,
+  newKeys = [],
+  scored = true,
+  targets,
+  hold,
+  shift,
+  meta,
+}) => ({
   key,
   type,
   title,

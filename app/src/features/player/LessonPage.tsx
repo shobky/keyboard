@@ -40,7 +40,10 @@ const LessonFor = ({ courseId, lessonId }: { courseId: CourseId; lessonId: strin
         </span>
       </div>
       <h1 className="mb-2 text-2xl text-text">
-        {lesson.title.en} <span lang="ar" className="text-sub">· {lesson.title.ar}</span>
+        {lesson.title.en}{' '}
+        <span lang="ar" className="text-sub">
+          · {lesson.title.ar}
+        </span>
       </h1>
       <LessonIntro lesson={lesson} layout={layout} />
       {lesson.text === null ? (

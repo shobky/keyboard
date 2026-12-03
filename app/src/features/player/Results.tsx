@@ -51,8 +51,16 @@ export const Results = ({ stats, targets, errors, onNext, onRetry, onMap }: Prop
       {grade && !grade.passed && <p className="text-error">Not passed yet. Try again (Tab).</p>}
       {grade?.platinum && <p className="text-main">Platinum: perfect accuracy!</p>}
       <div className="flex gap-12">
-        <Metric label="wpm" value={stats.wpm.toFixed(0)} need={targets ? `${targets.minWpm}, goal ${targets.goalWpm}` : undefined} />
-        <Metric label="accuracy" value={`${stats.accuracy.toFixed(0)}%`} need={targets ? `${targets.minAcc}%` : undefined} />
+        <Metric
+          label="wpm"
+          value={stats.wpm.toFixed(0)}
+          need={targets ? `${targets.minWpm}, goal ${targets.goalWpm}` : undefined}
+        />
+        <Metric
+          label="accuracy"
+          value={`${stats.accuracy.toFixed(0)}%`}
+          need={targets ? `${targets.minAcc}%` : undefined}
+        />
         <Metric label="time" value={`${(stats.elapsedMs / 1000).toFixed(0)}s`} />
       </div>
       {missed.length > 0 && (
@@ -66,9 +74,15 @@ export const Results = ({ stats, targets, errors, onNext, onRetry, onMap }: Prop
         </p>
       )}
       <div className="flex gap-3 text-sm">
-        <button type="button" onClick={onNext} className="rounded bg-main px-4 py-2 text-bg">next ⏎</button>
-        <button type="button" onClick={onRetry} className="rounded bg-sub-alt px-4 py-2">retry ⇥</button>
-        <button type="button" onClick={onMap} className="rounded bg-sub-alt px-4 py-2">course map esc</button>
+        <button type="button" onClick={onNext} className="rounded bg-main px-4 py-2 text-bg">
+          next ⏎
+        </button>
+        <button type="button" onClick={onRetry} className="rounded bg-sub-alt px-4 py-2">
+          retry ⇥
+        </button>
+        <button type="button" onClick={onMap} className="rounded bg-sub-alt px-4 py-2">
+          course map esc
+        </button>
       </div>
     </section>
   );

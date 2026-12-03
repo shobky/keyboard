@@ -29,8 +29,10 @@ export const typableFrom = (candidates, allowed, forbidden = []) =>
   candidates.filter((c) => isTypable(c, allowed, forbidden));
 
 /** Characters introduced by the given keys (base layer). */
-export const charsOfKeys = (layoutIdx, codes) =>
-  [...new Set(codes.flatMap((code) => chars(requireKey(layoutIdx, code).base)))];
+export const charsOfKeys = (layoutIdx, codes) => [
+  ...new Set(codes.flatMap((code) => chars(requireKey(layoutIdx, code).base))),
+];
 
-export const charsOfShiftKeys = (layoutIdx, codes) =>
-  [...new Set(codes.flatMap((code) => chars(requireKey(layoutIdx, code).shift)))];
+export const charsOfShiftKeys = (layoutIdx, codes) => [
+  ...new Set(codes.flatMap((code) => chars(requireKey(layoutIdx, code).shift))),
+];

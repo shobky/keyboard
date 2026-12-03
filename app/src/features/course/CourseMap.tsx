@@ -37,7 +37,10 @@ const CourseMapFor = ({ courseId }: { courseId: 'ar' | 'en' }) => {
       {course.sections.map((section) => (
         <div key={section.id} className="mb-8">
           <h2 className="mb-3 text-lg text-text">
-            {section.title.en} <span lang="ar" className="text-sub">· {section.title.ar}</span>
+            {section.title.en}{' '}
+            <span lang="ar" className="text-sub">
+              · {section.title.ar}
+            </span>
           </h2>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6">
             {section.lessons.map((lesson) => (

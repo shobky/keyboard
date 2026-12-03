@@ -2,8 +2,7 @@
 // The app re-implements this in TypeScript; keep both in sync with the tests.
 
 /** Words-per-minute using the standard "5 characters = 1 word" rule (same for Arabic and English). */
-export const wpmFrom = (correctChars, elapsedMs) =>
-  elapsedMs <= 0 ? 0 : correctChars / 5 / (elapsedMs / 60000);
+export const wpmFrom = (correctChars, elapsedMs) => (elapsedMs <= 0 ? 0 : correctChars / 5 / (elapsedMs / 60000));
 
 /** Accuracy percentage (0-100) from correct keystrokes over total keystrokes. */
 export const accuracyFrom = (correctKeystrokes, totalKeystrokes) =>

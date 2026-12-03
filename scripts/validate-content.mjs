@@ -20,7 +20,9 @@ for (const { id, layout } of COURSES) {
   const errors = [...validateTexts(layoutIdx, { words, texts }), ...validateCourse(course, layoutIdx)];
   const chars = course.sections.flatMap((s) => s.lessons).reduce((n, l) => n + (l.text ? [...l.text].length : 0), 0);
 
-  console.log(`[${id}] ${course.lessonCount} lessons, ${chars} chars of text, ${new Set(words).size} words (${dupWords.length} duplicate entries ignored)`);
+  console.log(
+    `[${id}] ${course.lessonCount} lessons, ${chars} chars of text, ${new Set(words).size} words (${dupWords.length} duplicate entries ignored)`,
+  );
   errors.forEach((e) => console.error(`  ✗ ${e}`));
   failed += errors.length;
 }

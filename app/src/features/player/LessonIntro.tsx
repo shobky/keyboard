@@ -23,7 +23,10 @@ export const LessonIntro = ({ lesson, layout }: { lesson: Lesson; layout: Layout
       {hold && (
         <p>
           Keep your <span className="text-text">{fingerName(hold.finger)}</span> resting on{' '}
-          <span lang="ar" className="text-main">{hold.base}</span> ({hold.code.replace('Key', '')}) the whole lesson.
+          <span lang="ar" className="text-main">
+            {hold.base}
+          </span>{' '}
+          ({hold.code.replace('Key', '')}) the whole lesson.
         </p>
       )}
     </div>

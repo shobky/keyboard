@@ -27,33 +27,66 @@ const shiftGroupLessons = (ctx, section, gi, group, prior, pool) => {
 
   group.forEach((code) => {
     const key = requireKey(ctx.layout, code);
-    lessons.push(makeLesson({
-      key: `${id}-intro-${code}`, type: 'intro', title: makeTitle('shiftIntro', key.shift), pool,
-      newKeys: [`Shift+${code}`], scored: false, shift: [shiftSideFor(key)],
-      text: baseUnlocked(ctx, pool, key) ? alternatingIntro(key.shift, key.base, 8) : introText(key.shift, 8),
-    }));
+    lessons.push(
+      makeLesson({
+        key: `${id}-intro-${code}`,
+        type: 'intro',
+        title: makeTitle('shiftIntro', key.shift),
+        pool,
+        newKeys: [`Shift+${code}`],
+        scored: false,
+        shift: [shiftSideFor(key)],
+        text: baseUnlocked(ctx, pool, key) ? alternatingIntro(key.shift, key.base, 8) : introText(key.shift, 8),
+      }),
+    );
   });
 
-  lessons.push(makeLesson({
-    key: `${id}-practice`, type: 'practice', title: makeTitle('mix', labels), pool, targets, shift: sides,
-    text: drillText(rngFor(ctx, section.id, `${id}-practice`), { focus: newChars, rest: rest.slice(0, 14), targetLength: 60, forbidden }),
-  }));
+  lessons.push(
+    makeLesson({
+      key: `${id}-practice`,
+      type: 'practice',
+      title: makeTitle('mix', labels),
+      pool,
+      targets,
+      shift: sides,
+      text: drillText(rngFor(ctx, section.id, `${id}-practice`), {
+        focus: newChars,
+        rest: rest.slice(0, 14),
+        targetLength: 60,
+        forbidden,
+      }),
+    }),
+  );
 
   const words = shuffle(
     rngFor(ctx, section.id, `${id}-wordpool`),
     typableFrom(candidateWords(ctx), allowed, forbidden).filter((w) => newChars.some((f) => w.includes(f))),
   ).slice(0, 14);
   if (words.length >= 5) {
-    lessons.push(makeLesson({
-      key: `${id}-words`, type: 'words', title: makeTitle('words', labels), pool, targets, shift: sides,
-      text: wordsText(rngFor(ctx, section.id, `${id}-words`), { words, focus: newChars, targetLength: 90 }),
-    }));
+    lessons.push(
+      makeLesson({
+        key: `${id}-words`,
+        type: 'words',
+        title: makeTitle('words', labels),
+        pool,
+        targets,
+        shift: sides,
+        text: wordsText(rngFor(ctx, section.id, `${id}-words`), { words, focus: newChars, targetLength: 90 }),
+      }),
+    );
   }
 
-  lessons.push(makeLesson({
-    key: `${id}-review`, type: 'review', title: makeTitle('review', labels), pool, targets, shift: sides,
-    text: drillText(rngFor(ctx, section.id, `${id}-review`), { focus: newChars, rest, targetLength: 60, forbidden }),
-  }));
+  lessons.push(
+    makeLesson({
+      key: `${id}-review`,
+      type: 'review',
+      title: makeTitle('review', labels),
+      pool,
+      targets,
+      shift: sides,
+      text: drillText(rngFor(ctx, section.id, `${id}-review`), { focus: newChars, rest, targetLength: 60, forbidden }),
+    }),
+  );
   return lessons;
 };
 
