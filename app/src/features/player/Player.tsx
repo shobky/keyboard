@@ -1,7 +1,7 @@
 import { cursorOf, isFinished, stats } from '../../engine';
 import type { Course, Layout, Lesson } from '../../content/types';
 import { useSettings } from '../../settings/store';
-import { keyFor } from './keyGuide';
+import { keyForText } from './keyGuide';
 import { OnScreenKeyboard } from './OnScreenKeyboard';
 import { Results } from './Results';
 import { TypingText } from './TypingText';
@@ -48,7 +48,11 @@ export const Player = ({ course, layout, lesson, text, onNext, onRetry, onMap }:
         />
       ) : (
         settings.showKeyboard && (
-          <OnScreenKeyboard layout={layout} target={keyFor(layout, state.expected[cursor])} hold={lesson.hold} />
+          <OnScreenKeyboard
+            layout={layout}
+            target={keyForText(layout, state.expected.slice(cursor, cursor + 3), lesson)}
+            hold={lesson.hold}
+          />
         )
       )}
       {!state.startedAt && <p className="text-center text-sm text-sub">Start typing to begin.</p>}
