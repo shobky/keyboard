@@ -11,6 +11,7 @@ const ev = (key: string, code: string, mods: Partial<KeyLike> = {}): KeyLike => 
   ctrlKey: false,
   metaKey: false,
   altKey: false,
+  repeat: false,
   ...mods,
 });
 
@@ -61,5 +62,21 @@ describe('looksLikeWrongLayout', () => {
     expect(looksLikeWrongLayout({ type: 'char', ch: 'f', t: 0 }, 'ب')).toBe(true);
     expect(looksLikeWrongLayout({ type: 'char', ch: 'ب', t: 0 }, 'ب')).toBe(false);
     expect(looksLikeWrongLayout({ type: 'char', ch: 'f', t: 0 }, 'g')).toBe(false);
+  });
+});
+
+describe('toInput (auto-repeat)', () => {
+  it('ignores a repeated letter in native mode', () => {
+    expect(toInput(ev('ب', 'KeyF', { repeat: true }), 'native', layout, 0)).toBeNull();
+  });
+
+  it('ignores a repeated letter in emulated mode', () => {
+    expect(toInput(ev('f', 'KeyF', { repeat: true }), 'emulated', layout, 0)).toBeNull();
+  });
+
+  it('keeps a repeated Backspace', () => {
+    expect(toInput(ev('Backspace', 'Backspace', { repeat: true }), 'native', layout, 0)).toMatchObject({
+      type: 'backspace',
+    });
   });
 });

@@ -9,6 +9,7 @@ export type KeyLike = {
   readonly ctrlKey: boolean;
   readonly metaKey: boolean;
   readonly altKey: boolean;
+  readonly repeat: boolean;
 };
 
 export type LayoutMode = 'native' | 'emulated';
@@ -37,6 +38,8 @@ const fromKey = (e: KeyLike, layout: Layout): string | null => {
 export const toInput = (e: KeyLike, mode: LayoutMode, layout: Layout, t: number): KeyInput | null => {
   if (isShortcut(e)) return null;
   if (e.key === 'Backspace') return { type: 'backspace', t };
+  // A held key auto-repeats; only Backspace should keep acting while held.
+  if (e.repeat) return null;
   const ch = mode === 'emulated' ? fromLayout(e, layout) : fromKey(e, layout);
   return ch ? { type: 'char', ch: normalizeInput(ch), t } : null;
 };
