@@ -1,6 +1,8 @@
 import { charStatus, type EngineState } from '../../engine';
+import type { TextSize } from '../../settings/schema';
+import { textSizeRem } from './textSize';
 
-type Props = { readonly state: EngineState; readonly rtl: boolean; readonly lang: string };
+type Props = { readonly state: EngineState; readonly rtl: boolean; readonly lang: string; readonly size: TextSize };
 
 type Token = { readonly start: number; readonly chars: readonly string[] };
 
@@ -23,11 +25,12 @@ const classFor = (state: EngineState, i: number, ch: string): string => {
  * Per-letter spans that change colour only, so Arabic contextual shaping survives.
  * Each word sits in a <bdi> so digits and Latin punctuation keep their direction inside RTL text.
  */
-export const TypingText = ({ state, rtl, lang }: Props) => (
+export const TypingText = ({ state, rtl, lang, size }: Props) => (
   <div
     dir={rtl ? 'rtl' : 'ltr'}
     lang={lang}
-    className={`select-none leading-[1.9] ${rtl ? 'text-4xl' : 'text-3xl'}`}
+    className="select-none leading-[1.9]"
+    style={{ fontSize: `${textSizeRem(size, rtl)}rem` }}
     // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- no native element groups non-form text; group makes the label count
     role="group"
     aria-label="Lesson text"

@@ -36,4 +36,9 @@ describe('sanitizeSettings', () => {
     expect(DEFAULTS.strictShift).toBe(false);
     expect(sanitizeSettings({ strictShift: true })).toEqual({ ...DEFAULTS, strictShift: true });
   });
+
+  it('drops an unknown theme and keeps a valid text size', () => {
+    expect(sanitizeSettings({ theme: 'neon', textSize: 'xl' })).toEqual({ ...DEFAULTS, textSize: 'xl' });
+    expect(sanitizeSettings({ theme: 'light' }).theme).toBe('light');
+  });
 });

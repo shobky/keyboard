@@ -9,6 +9,11 @@
   --color-text: #d1d0c5;
   --color-error: #ca4754;
   --color-error-extra: #7e2a33;
+  --color-finger-pinky: #c678dd;
+  --color-finger-ring: #61afef;
+  --color-finger-middle: #98c379;
+  --color-finger-index: #e5c07b;
+  --color-finger-thumb: #646669;
   --font-mono: 'Roboto Mono', ui-monospace, monospace;
   --font-arabic: 'Vazirmatn', 'Roboto Mono', sans-serif;
 }

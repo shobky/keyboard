@@ -4,15 +4,15 @@ import type { KeyTarget } from './keyGuide';
 const ROWS = ['number', 'top', 'home', 'bottom', 'space'] as const;
 
 const FINGER_COLOR: Record<Finger, string> = {
-  'L-pinky': '#c678dd',
-  'L-ring': '#61afef',
-  'L-middle': '#98c379',
-  'L-index': '#e5c07b',
-  'R-index': '#e5c07b',
-  'R-middle': '#98c379',
-  'R-ring': '#61afef',
-  'R-pinky': '#c678dd',
-  thumb: '#646669',
+  'L-pinky': 'var(--color-finger-pinky)',
+  'L-ring': 'var(--color-finger-ring)',
+  'L-middle': 'var(--color-finger-middle)',
+  'L-index': 'var(--color-finger-index)',
+  'R-index': 'var(--color-finger-index)',
+  'R-middle': 'var(--color-finger-middle)',
+  'R-ring': 'var(--color-finger-ring)',
+  'R-pinky': 'var(--color-finger-pinky)',
+  thumb: 'var(--color-finger-thumb)',
 };
 
 type Props = { readonly layout: Layout; readonly target: KeyTarget | null; readonly hold?: string };

@@ -1,4 +1,8 @@
 import type { LayoutMode } from '../input/adapter';
+import { THEME_IDS, type ThemeId } from '../theme/themes';
+
+export const TEXT_SIZES = ['xs', 's', 'm', 'l', 'xl'] as const;
+export type TextSize = (typeof TEXT_SIZES)[number];
 
 export type Settings = {
   readonly layoutMode: LayoutMode;
@@ -7,6 +11,8 @@ export type Settings = {
   readonly showKeyboard: boolean;
   readonly liveStats: boolean;
   readonly strictShift: boolean;
+  readonly theme: ThemeId;
+  readonly textSize: TextSize;
 };
 
 export const DEFAULTS: Settings = {
@@ -16,12 +22,16 @@ export const DEFAULTS: Settings = {
   showKeyboard: true,
   liveStats: true,
   strictShift: false,
+  theme: 'serika-dark',
+  textSize: 'm',
 };
 
 /** Allowed values for every non-boolean setting. Booleans are checked by type. */
-export const CHOICES = { layoutMode: ['native', 'emulated'] } as const satisfies Partial<
-  Record<keyof Settings, readonly string[]>
->;
+export const CHOICES = {
+  layoutMode: ['native', 'emulated'],
+  theme: THEME_IDS,
+  textSize: TEXT_SIZES,
+} as const satisfies Partial<Record<keyof Settings, readonly string[]>>;
 
 export type ChoiceKey = keyof typeof CHOICES;
 
