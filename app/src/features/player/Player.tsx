@@ -21,6 +21,7 @@ type Props = {
 export const Player = ({ course, layout, lesson, text, onNext, onRetry, onMap }: Props) => {
   const settings = useSettings();
   const { state, wrongLayout } = useTyping(text, layout, settings);
+  // oxlint-disable-next-line react/purity -- live WPM reads the clock on each keystroke render; final stats pin to finishedAt
   const live = stats(state, performance.now());
   const done = isFinished(state);
   const cursor = cursorOf(state);
